@@ -62,25 +62,12 @@ html:lang(en) .hero h1{font-size:clamp(40px,4.2vw,65px);letter-spacing:0;line-he
 .sponsor-showcase-heading>.text-link{flex-shrink:0;margin-bottom:5px}
 .sponsor-showcase-note{font-size:14px;color:var(--muted);margin-top:12px}
 .sponsor-showcase-note:empty{display:none}
-.sponsor-banner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.sponsor-placeholder{position:relative;aspect-ratio:1.8;background:#1c2943;border:1px solid #66718a;display:grid;place-items:center;padding:30px 18px;overflow:hidden}
-.sponsor-placeholder:nth-child(2){background:var(--paper);color:var(--dark);border-color:var(--paper)}
-.sponsor-placeholder:nth-child(3){background:var(--deep)}
-.banner-number{position:absolute;top:15px;left:18px;font-size:9px;letter-spacing:.16em;color:var(--muted)}
-.sponsor-placeholder:nth-child(2) .banner-number{color:#5a6170}
-.banner-placeholder-copy{text-align:center}
-.banner-mark{display:block;font-size:25px;font-weight:400;line-height:1;color:var(--gold);margin-bottom:14px}
-.sponsor-placeholder:nth-child(2) .banner-mark{color:#79643c}
-.banner-placeholder-copy>p{font:21px/1.5 var(--serif);letter-spacing:.07em}
-.banner-placeholder-copy>span:last-child{display:block;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-top:7px}
-.sponsor-placeholder:nth-child(2) .banner-placeholder-copy>span:last-child{color:#5a6170}
-.sponsor-banner-grid .sponsor-banner{display:grid;place-items:center;padding:12px;border:1px solid var(--line);min-height:44px;background:var(--deep)}
-.sponsor-banner-grid .sponsor-banner img{display:block;width:100%;height:auto;max-height:240px;object-fit:contain}
-
-@media(max-width:900px){.sponsor-banner-grid{gap:14px}.sponsor-placeholder{aspect-ratio:1.45}.banner-placeholder-copy>p{font-size:19px}.banner-placeholder-copy>span:last-child{font-size:10px}.sponsor-showcase-heading h2{font-size:29px}}
-@media(max-width:700px){.sponsor-showcase{padding-block:30px 40px}.sponsor-showcase-heading{align-items:start;gap:20px;flex-direction:column;margin-bottom:24px}.sponsor-showcase-heading h2{font-size:28px}.sponsor-showcase-note{font-size:13px;max-width:25em}.sponsor-showcase-heading>.text-link{margin:0}.sponsor-banner-grid{grid-template-columns:1fr;gap:14px}.sponsor-placeholder{aspect-ratio:auto;padding:38px 8px 16px}.banner-number{top:12px;left:15px}.banner-mark{font-size:22px;margin-bottom:10px}.banner-placeholder-copy>p{font-size:16px}.banner-placeholder-copy>span:last-child{font-size:11px}}
-.sponsor-banner-grid:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
-@media(max-width:700px){.sponsor-banner-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max(148px,calc((100% - 14px)/2));overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.sponsor-placeholder,.sponsor-banner-grid .sponsor-banner{scroll-snap-align:start}}
+.sponsor-banner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(88px,14vw,156px);gap:clamp(8px,2vw,28px)}
+.sponsor-banner-grid>*{display:grid;place-items:center;min-width:0}
+.sponsor-banner-grid .sponsor-banner img{display:block;width:100%;height:100%;max-width:220px;min-height:0;object-fit:contain}
+.sponsor-placeholder{color:var(--muted);font-size:clamp(12px,1.2vw,16px);text-align:center}
+@media(max-width:900px){.sponsor-showcase-heading h2{font-size:29px}}
+@media(max-width:700px){.sponsor-showcase{padding-block:30px 40px}.sponsor-showcase-heading{align-items:start;gap:20px;flex-direction:column;margin-bottom:24px}.sponsor-showcase-heading h2{font-size:28px}.sponsor-showcase-note{font-size:13px;max-width:25em}.sponsor-showcase-heading>.text-link{margin:0}}
 /* Illustrated invitation pages: use the greenhouse, paper and star motifs from the event art. */
 .visit-editorial-intro{position:relative;padding-block:62px 45px;display:flex;align-items:center;justify-content:space-between;gap:40px}
 .visit-editorial-intro h1{font-size:clamp(40px,4.9vw,68px);line-height:1.45;letter-spacing:.04em}
