@@ -116,7 +116,7 @@ for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partner
   await page.goto(route);
   const gallery = page.locator('.sponsor-banner-grid');
   const sponsor = gallery.locator('a').first();
-  await expect(sponsor).toHaveAttribute('href', 'https://drive.google.com/drive/folders/16l-dtelPTfLsvoEF84P3KnLQcLoxEry2?usp=drive_link');
+  await expect(sponsor).toHaveAttribute('href', 'https://campus.moba.garena.tw/');
   await expect(gallery.locator('.sponsor-placeholder')).toHaveCount(2);
   for (const width of [1280, 390]) {
    await page.setViewportSize({width, height: 800});
