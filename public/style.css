@@ -75,7 +75,7 @@ html:lang(en) .hero h1{font-size:clamp(40px,4.2vw,65px);letter-spacing:0;line-he
 .banner-placeholder-copy>span:last-child{display:block;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-top:7px}
 .sponsor-placeholder:nth-child(2) .banner-placeholder-copy>span:last-child{color:#5a6170}
 .sponsor-banner-grid .sponsor-banner{display:block;border:1px solid var(--line);min-height:44px;background:var(--deep)}
-.sponsor-banner-grid .sponsor-banner img{width:100%;height:auto}
+.sponsor-banner-grid .sponsor-banner img{display:block;width:100%;height:auto;max-height:240px;object-fit:contain}
 .sponsor-banner-grid.has-sponsors{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 @media(max-width:900px){.sponsor-banner-grid{gap:14px}.sponsor-placeholder{aspect-ratio:1.45}.banner-placeholder-copy>p{font-size:19px}.banner-placeholder-copy>span:last-child{font-size:10px}.sponsor-showcase-heading h2{font-size:29px}}
 @media(max-width:700px){.sponsor-showcase{padding-block:30px 40px}.sponsor-showcase-heading{align-items:start;gap:20px;flex-direction:column;margin-bottom:24px}.sponsor-showcase-heading h2{font-size:28px}.sponsor-showcase-note{font-size:13px;max-width:25em}.sponsor-showcase-heading>.text-link{margin:0}.sponsor-banner-grid{grid-template-columns:1fr;gap:14px}.sponsor-placeholder{aspect-ratio:2.1;padding:28px 18px}.banner-number{top:12px;left:15px}.banner-mark{font-size:22px;margin-bottom:10px}.banner-placeholder-copy>p{font-size:22px}.banner-placeholder-copy>span:last-child{font-size:11px}}
