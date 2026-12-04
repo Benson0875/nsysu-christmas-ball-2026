@@ -6,7 +6,13 @@ export const event = {
   instagramURL: 'https://www.instagram.com/serendipity20.26/', contactEmail: null,
   registrationDeadline: '2026-11-30',
   mapURL: 'https://www.google.com/maps/search/?api=1&query=高雄福容大飯店',
-  venueURL: 'https://www.fullon-hotels.com.tw/kh/tw/location/', sponsors: [],
+  venueURL: 'https://www.fullon-hotels.com.tw/kh/tw/location/',
+  sponsors: [{
+    name: { zh: '傳說對決', en: 'Arena of Valor' },
+    logoFile: 'arena_of_valor.png',
+    bannerFile: 'arena_of_valor.png',
+    url: 'https://drive.google.com/drive/folders/16l-dtelPTfLsvoEF84P3KnLQcLoxEry2?usp=drive_link',
+  }],
 };
 export const copy = {
   zh: {
