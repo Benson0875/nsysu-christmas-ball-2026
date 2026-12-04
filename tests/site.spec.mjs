@@ -122,7 +122,15 @@ for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partner
    await page.setViewportSize({width, height: 800});
    const tile = await sponsor.boundingBox();
    const grid = await gallery.boundingBox();
-   expect(tile.width).toBeLessThan(grid.width / 2);
+   expect(tile.width).toBeLessThanOrEqual(grid.width / 3);
+   for (const slot of await gallery.locator(':scope > *').all()) {
+    const box = await slot.boundingBox();
+    expect(box.width).toBeCloseTo(tile.width, 0);
+    expect(box.height).toBe(tile.height);
+    expect(box.y).toBe(tile.y);
+    await expect(slot).toHaveCSS('border-top-width', '0px');
+    await expect(slot).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+   }
   }
  });
 }
