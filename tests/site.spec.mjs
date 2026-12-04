@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { event } from '../src/event.mjs';
 import AxeBuilder from '@axe-core/playwright';
 import { mkdir } from 'node:fs/promises';
 const routes=['index','evening','visit','partners'];
@@ -112,12 +113,20 @@ test('mobile archive year has a clear space beside the photo',async({page})=>{
 });
 
 for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partners.html']) {
- test(`sponsor gallery keeps two reserved slots on ${route}`, async ({page}) => {
+ test(`sponsor gallery shows the complete linked lineup on ${route}`, async ({page}) => {
   await page.goto(route);
   const gallery = page.locator('.sponsor-banner-grid');
   const sponsor = gallery.locator('a').first();
   await expect(sponsor).toHaveAttribute('href', 'https://campus.moba.garena.tw/');
-  await expect(gallery.locator('.sponsor-placeholder')).toHaveCount(2);
+  const links = gallery.locator('a');
+  await expect(links).toHaveCount(14);
+  for (const [index, entry] of event.sponsors.entries()) {
+   const link = links.nth(index);
+   await expect(link).toHaveAttribute('href', new URL(entry.url).href);
+   const logo = link.locator('img');
+   await logo.scrollIntoViewIfNeeded();
+   await logo.evaluate(image => image.decode());
+  }
   for (const width of [1280, 390]) {
    await page.setViewportSize({width, height: 800});
    const tile = await sponsor.boundingBox();
@@ -127,7 +136,7 @@ for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partner
     const box = await slot.boundingBox();
     expect(box.width).toBeCloseTo(tile.width, 0);
     expect(box.height).toBe(tile.height);
-    expect(box.y).toBe(tile.y);
+    expect(box.y).toBeGreaterThanOrEqual(tile.y);
     await expect(slot).toHaveCSS('border-top-width', '0px');
     await expect(slot).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
    }
