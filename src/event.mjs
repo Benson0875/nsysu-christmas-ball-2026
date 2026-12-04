@@ -46,11 +46,6 @@ export const event = {
       url: 'https://www.instagram.com/starlight.interior.k?gwpx=MWtjODBibG4zOGpuMw%3D%3D&utm_source=qr',
     },
     {
-      name: { zh: 'Red Bull', en: 'Red Bull' },
-      logoFile: 'red_bull_stacked.svg', bannerFile: 'red_bull_stacked.svg',
-      url: 'https://www.instagram.com/redbull/',
-    },
-    {
       name: { zh: '巫健興', en: 'NSYSU Wu Lab' },
       logoFile: 'wu_lab_cutout.webp', bannerFile: 'wu_lab_cutout.webp',
       url: 'https://bmst.nsysu.edu.tw/p/405-1351-358529,c26926.php?Lang=zh-tw',
