@@ -80,6 +80,11 @@ export const event = {
       logoFile: 'full_sandwich_cutout.webp', bannerFile: 'full_sandwich_cutout.webp',
       url: 'https://www.instagram.com/fullsandwich_yancheng/',
     },
+    {
+      name: { zh: 'WeMo Scooter', en: 'WeMo Scooter' },
+      logoFile: 'wemo.webp', bannerFile: 'wemo.webp',
+      url: 'https://www.wemoscooter.com/4register',
+    },
   ],
 };
 export const copy = {
