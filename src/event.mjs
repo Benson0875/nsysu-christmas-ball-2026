@@ -11,7 +11,7 @@ export const event = {
     name: { zh: '傳說對決', en: 'Arena of Valor' },
     logoFile: 'arena_of_valor.png',
     bannerFile: 'arena_of_valor.png',
-    url: 'https://drive.google.com/drive/folders/16l-dtelPTfLsvoEF84P3KnLQcLoxEry2?usp=drive_link',
+    url: 'https://campus.moba.garena.tw/',
   }],
 };
 export const copy = {
