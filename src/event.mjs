@@ -47,7 +47,7 @@ export const event = {
     },
     {
       name: { zh: 'Red Bull', en: 'Red Bull' },
-      logoFile: 'red_bull_cutout.webp', bannerFile: 'red_bull_cutout.webp',
+      logoFile: 'red_bull_stacked.svg', bannerFile: 'red_bull_stacked.svg',
       url: 'https://www.instagram.com/redbull/',
     },
     {
@@ -57,7 +57,7 @@ export const event = {
     },
     {
       name: { zh: '彩豐行', en: 'Choi Fung' },
-      logoFile: 'choi_fung_cutout.webp', bannerFile: 'choi_fung_cutout.webp',
+      logoFile: 'choi_fung_30th.svg', bannerFile: 'choi_fung_30th.svg',
       url: 'https://www.instagram.com/choifung_taiwan?psln=MXQwM25hZG8zbjBqdQ%3D%3D&utm_source=qr',
     },
     {
