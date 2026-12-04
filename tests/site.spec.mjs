@@ -110,3 +110,19 @@ test('mobile archive year has a clear space beside the photo',async({page})=>{
   expect(year.x).toBeGreaterThanOrEqual(0);expect(year.x+year.width+8).toBeLessThanOrEqual(photo.x);
  }
 });
+
+for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partners.html']) {
+ test(`sponsor gallery keeps two reserved slots on ${route}`, async ({page}) => {
+  await page.goto(route);
+  const gallery = page.locator('.sponsor-banner-grid');
+  const sponsor = gallery.locator('a').first();
+  await expect(sponsor).toHaveAttribute('href', 'https://drive.google.com/drive/folders/16l-dtelPTfLsvoEF84P3KnLQcLoxEry2?usp=drive_link');
+  await expect(gallery.locator('.sponsor-placeholder')).toHaveCount(2);
+  for (const width of [1280, 390]) {
+   await page.setViewportSize({width, height: 800});
+   const tile = await sponsor.boundingBox();
+   const grid = await gallery.boundingBox();
+   expect(tile.width).toBeLessThan(grid.width / 2);
+  }
+ });
+}
