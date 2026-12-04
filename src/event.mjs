@@ -36,9 +36,9 @@ export const event = {
       url: 'https://www.neonlotus-tw.com/',
     },
     {
-      name: { zh: 'NHK', en: 'NHK' },
-      logoFile: 'nhk_cutout.webp', bannerFile: 'nhk_cutout.webp',
-      url: 'https://www.nhkhelmet.com.tw/',
+      name: { zh: 'REYS', en: 'REYS' },
+      logoFile: 'reys_cutout.webp', bannerFile: 'reys_cutout.webp',
+      url: 'https://reys.com.tw/',
     },
     {
       name: { zh: '星閣', en: 'Starlight Interior' },
@@ -66,9 +66,9 @@ export const event = {
       url: 'https://www.apexxmoto.com/',
     },
     {
-      name: { zh: 'REYS', en: 'REYS' },
-      logoFile: 'reys_cutout.webp', bannerFile: 'reys_cutout.webp',
-      url: 'https://reys.com.tw/',
+      name: { zh: 'NHK', en: 'NHK' },
+      logoFile: 'nhk_cutout.webp', bannerFile: 'nhk_cutout.webp',
+      url: 'https://www.nhkhelmet.com.tw/',
     },
     {
       name: { zh: '佳新數位印刷', en: 'Jia-Sin Copy Digital Printing' },
@@ -84,6 +84,11 @@ export const event = {
       name: { zh: 'WeMo Scooter', en: 'WeMo Scooter' },
       logoFile: 'wemo.webp', bannerFile: 'wemo.webp',
       url: 'https://www.wemoscooter.com/4register',
+    },
+    {
+      name: { zh: '南山人壽・群德通訊處', en: 'Nan Shan Life · Chun De Agency' },
+      logoFile: 'nan_shan_chunde.svg', bannerFile: 'nan_shan_chunde.svg',
+      url: 'https://www.instagram.com/ns.a11.chunde?bqrl=czMyemdpOXE4dzRl&utm_source=qr',
     },
   ],
 };
