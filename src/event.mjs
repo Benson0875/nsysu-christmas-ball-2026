@@ -7,12 +7,80 @@ export const event = {
   registrationDeadline: '2026-11-30',
   mapURL: 'https://www.google.com/maps/search/?api=1&query=高雄福容大飯店',
   venueURL: 'https://www.fullon-hotels.com.tw/kh/tw/location/',
-  sponsors: [{
-    name: { zh: '傳說對決', en: 'Arena of Valor' },
-    logoFile: 'arena_of_valor.png',
-    bannerFile: 'arena_of_valor.png',
-    url: 'https://campus.moba.garena.tw/',
-  }],
+  sponsors: [
+    {
+      name: { zh: '傳說對決', en: 'Arena of Valor' },
+      logoFile: 'arena_of_valor.png',
+      bannerFile: 'arena_of_valor.png',
+      url: 'https://campus.moba.garena.tw/',
+    },
+    {
+      name: { zh: 'KIRIN', en: 'KIRIN' },
+      logoFile: 'kirin.webp', bannerFile: 'kirin.webp',
+      bannerAlt: { zh: 'KIRIN｜禁止酒駕，未滿十八歲禁止飲酒', en: 'KIRIN. Do not drink and drive. No drinking under 18.' },
+      url: 'https://www.instagram.com/kirin_bar_beer/',
+    },
+    {
+      name: { zh: '營多麵 Indomie', en: 'Indomie' },
+      logoFile: 'indomie.webp', bannerFile: 'indomie.webp',
+      url: 'https://www.instagram.com/indomie.tw/',
+    },
+    {
+      name: { zh: 'KT BIKER', en: 'KT BIKER' },
+      logoFile: 'kt_biker.webp', bannerFile: 'kt_biker.webp',
+      url: 'https://www.ktbiker.com',
+    },
+    {
+      name: { zh: 'NEON LOTUS', en: 'NEON LOTUS' },
+      logoFile: 'neon_lotus.webp', bannerFile: 'neon_lotus.webp',
+      url: 'https://www.neonlotus-tw.com/',
+    },
+    {
+      name: { zh: 'NHK', en: 'NHK' },
+      logoFile: 'nhk.webp', bannerFile: 'nhk.webp',
+      url: 'https://www.nhkhelmet.com.tw/',
+    },
+    {
+      name: { zh: '星閣', en: 'Starlight Interior' },
+      logoFile: 'starlight.webp', bannerFile: 'starlight.webp',
+      url: 'https://www.instagram.com/starlight.interior.k?gwpx=MWtjODBibG4zOGpuMw%3D%3D&utm_source=qr',
+    },
+    {
+      name: { zh: 'Red Bull', en: 'Red Bull' },
+      logoFile: 'red_bull.webp', bannerFile: 'red_bull.webp',
+      url: 'https://www.instagram.com/redbull/',
+    },
+    {
+      name: { zh: '巫健興', en: 'NSYSU Wu Lab' },
+      logoFile: 'wu_lab.webp', bannerFile: 'wu_lab.webp',
+      url: 'https://bmst.nsysu.edu.tw/p/405-1351-358529,c26926.php?Lang=zh-tw',
+    },
+    {
+      name: { zh: '彩豐行', en: 'Choi Fung' },
+      logoFile: 'choi_fung.webp', bannerFile: 'choi_fung.webp',
+      url: 'https://www.instagram.com/choifung_taiwan?psln=MXQwM25hZG8zbjBqdQ%3D%3D&utm_source=qr',
+    },
+    {
+      name: { zh: 'APEXX', en: 'APEXX' },
+      logoFile: 'apexx.webp', bannerFile: 'apexx.webp',
+      url: 'https://www.apexxmoto.com/',
+    },
+    {
+      name: { zh: 'REYS', en: 'REYS' },
+      logoFile: 'reys.webp', bannerFile: 'reys.webp',
+      url: 'https://reys.com.tw/',
+    },
+    {
+      name: { zh: '佳新數位印刷', en: 'Jia-Sin Copy Digital Printing' },
+      logoFile: 'jiasin.webp', bannerFile: 'jiasin.webp',
+      url: 'https://www.facebook.com/JiasinCopyDigitalprinting/?locale=zh_TW',
+    },
+    {
+      name: { zh: 'Full Sandwich', en: 'Full Sandwich' },
+      logoFile: 'full_sandwich.webp', bannerFile: 'full_sandwich.webp',
+      url: 'https://www.instagram.com/fullsandwich_yancheng/',
+    },
+  ],
 };
 export const copy = {
   zh: {
