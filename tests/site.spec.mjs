@@ -119,7 +119,8 @@ for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partner
   const sponsor = gallery.locator('a').first();
   await expect(sponsor).toHaveAttribute('href', 'https://campus.moba.garena.tw/');
   const links = gallery.locator('a');
-  await expect(links).toHaveCount(14);
+  await expect(links).toHaveCount(event.sponsors.length);
+  await expect(gallery.getByRole('link', {name: 'WeMo Scooter'})).toHaveAttribute('href', 'https://www.wemoscooter.com/4register');
   for (const [index, entry] of event.sponsors.entries()) {
    const link = links.nth(index);
    await expect(link).toHaveAttribute('href', new URL(entry.url).href);
