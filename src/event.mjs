@@ -15,12 +15,6 @@ export const event = {
       url: 'https://campus.moba.garena.tw/',
     },
     {
-      name: { zh: 'KIRIN', en: 'KIRIN' },
-      logoFile: 'kirin_cutout.webp', bannerFile: 'kirin_cutout.webp',
-      bannerAlt: { zh: 'KIRIN｜禁止酒駕，未滿十八歲禁止飲酒', en: 'KIRIN. Do not drink and drive. No drinking under 18.' },
-      url: 'https://www.instagram.com/kirin_bar_beer/',
-    },
-    {
       name: { zh: '營多麵 Indomie', en: 'Indomie' },
       logoFile: 'indomie.webp', bannerFile: 'indomie.webp',
       url: 'https://www.instagram.com/indomie.tw/',
@@ -84,6 +78,12 @@ export const event = {
       name: { zh: '南山人壽・群德通訊處', en: 'Nan Shan Life · Chun De Agency' },
       logoFile: 'nan_shan_chunde.svg', bannerFile: 'nan_shan_chunde.svg',
       url: 'https://www.instagram.com/ns.a11.chunde?bqrl=czMyemdpOXE4dzRl&utm_source=qr',
+    },
+    {
+      name: { zh: 'KIRIN', en: 'KIRIN' },
+      logoFile: 'kirin_cutout.webp', bannerFile: 'kirin_cutout.webp',
+      bannerAlt: { zh: 'KIRIN｜禁止酒駕，未滿十八歲禁止飲酒', en: 'KIRIN. Do not drink and drive. No drinking under 18.' },
+      url: 'https://www.instagram.com/kirin_bar_beer/',
     },
   ],
 };
