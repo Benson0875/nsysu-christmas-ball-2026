@@ -83,7 +83,7 @@ export const event = {
     },
     {
       name: { zh: 'Red Bull 紅牛', en: 'Red Bull' },
-      logoFile: 'red_bull_wiiings.png', bannerFile: 'red_bull_wiiings.png',
+      logoFile: 'red_bull_wiiings_transparent.png', bannerFile: 'red_bull_wiiings_transparent.png',
       url: 'https://www.instagram.com/redbull/',
     },
     {
