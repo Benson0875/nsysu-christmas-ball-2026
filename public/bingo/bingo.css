@@ -11,7 +11,7 @@ h2,summary {font-size:1.1rem}
 .stage {margin:18px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#131f33}
 #poster {display:block;width:100%;height:auto}
 .scene {position:relative;background:linear-gradient(90deg,#111d2e88,#101e32 27%,#101e32 72%,#111d2ea8),url(../assets/garden-540.webp) left center/35% auto no-repeat,url(../assets/castle-540.webp) right center/35% auto no-repeat}
-canvas {display:block;width:100%;max-height:48vh;object-fit:contain}
+canvas {display:block;width:min(100%,107vh);height:auto;margin:auto}
 .scene {width:min(100%, 1600px);margin:auto}
 .reveal {position:absolute;top:8%;left:58%;right:6%;text-align:center}
 .reveal h2 {color:var(--gold);font-size:clamp(14px,2vw,22px);margin:0}
@@ -35,3 +35,10 @@ details {border-top:1px solid var(--line);padding-top:12px}
 summary {cursor:pointer;font-weight:600}
 #history p {line-height:1.8}
 @media(max-width:600px){form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.stock{grid-column:1/-1;display:flex;align-items:center;gap:12px}.stock strong{font-size:1.4rem;line-height:1}input,button{width:100%}}
+
+#reset {margin-top:20px;color:var(--ivory);background:transparent}
+dialog {max-width:min(420px,90vw);padding:24px;border:1px solid var(--line);border-radius:12px;background:#152333;color:var(--ivory)}
+dialog::backdrop {background:#050a11c9}
+dialog p {line-height:1.7}
+dialog button {width:auto}
+#confirmReset {background:#712e34;color:white}

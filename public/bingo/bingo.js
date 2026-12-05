@@ -3,6 +3,8 @@ const key = 'nsysu-christmas-2026-bingo-v1';
 let game;
 let busy = false;
 let failed = false;
+let clearShelfTimer;
+let resetSnapshot;
 
 function load() {
   const saved = localStorage.getItem(key);
@@ -17,6 +19,11 @@ function render() {
   const locked = failed || busy || Boolean(game?.pending);
   $('poster').hidden = rounds.length > 0;
   document.querySelector('.scene').hidden = !rounds.length;
+  clearTimeout(clearShelfTimer);
+  const hold = (game?.shelfUntil ?? 0) - Date.now();
+  showParked(game?.pending || hold > 0 ? current : []);
+  if (!game?.pending && hold > 0) clearShelfTimer = setTimeout(() => showParked([]), hold);
+  $('reset').disabled = locked || !game;
   $('remaining').textContent = left;
   $('total').disabled = locked || Boolean(game);
   $('count').disabled = locked || left === 0;
@@ -62,6 +69,13 @@ async function draw(action) {
       load();
       render();
       if (!lock) return;
+      if (action === 'reset') {
+        if (!game || game.pending || JSON.stringify(game) !== resetSnapshot) return;
+        localStorage.removeItem(key);
+        game = null;
+        document.querySelector('form').reset();
+        return;
+      }
       if (!game?.pending) {
         if (action === 'resume') return;
         const total = game?.total ?? Number($('total').value);
@@ -88,6 +102,7 @@ async function draw(action) {
         delete game.rolling;
         game.rounds.at(-1).push(ball);
         game.pending--;
+        if (!game.pending) game.shelfUntil = Date.now() + 1800;
         save();
       }
     });
@@ -107,7 +122,19 @@ document.querySelector('form').addEventListener('submit', event => {
   draw('round');
 });
 $('extra').addEventListener('click', () => draw('extra'));
+$('reset').addEventListener('click', () => {
+  resetSnapshot = JSON.stringify(game);
+  $('resetDialog').showModal();
+});
+$('cancelReset').addEventListener('click', () => $('resetDialog').close());
+$('confirmReset').addEventListener('click', () => {
+  $('resetDialog').close();
+  draw('reset');
+});
 window.addEventListener('storage', event => {
-  if (event.key === key) draw('resume');
+  if (event.key !== key) return;
+  if ($('resetDialog').open) $('resetDialog').close();
+  if (event.newValue === null) document.querySelector('form').reset();
+  draw('resume');
 });
 window.addEventListener('pageshow', () => draw('resume'));
