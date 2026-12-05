@@ -166,3 +166,12 @@ html:lang(en) .hero h1{font-size:clamp(40px,4.2vw,65px);letter-spacing:0;line-he
 @font-face{font-family:Evening Serif Extra;src:url('assets/noto-serif-extra.woff2') format('woff2');font-display:swap;font-weight:400 700;unicode-range:U+4F34,U+5F85,U+651C,U+76F8}
 @font-face{font-family:Evening Sans Extra;src:url('assets/noto-sans-extra.woff2') format('woff2');font-display:swap;font-weight:400 700;unicode-range:U+4F34,U+5F85,U+651C,U+76F8}
 :root{--serif:'Evening Serif','Evening Serif Extra','Noto Serif TC','Songti TC',serif;--sans:'Evening Sans','Evening Sans Extra','Noto Sans TC','PingFang TC',sans-serif}
+
+/* Home sponsor banners share a baseline and keep each artwork's proportions. */
+.sponsor-strip{--art-height:clamp(96px,11vw,148px);display:flex;align-items:stretch;gap:clamp(32px,4vw,64px);overflow-x:auto;overscroll-behavior-x:contain;padding:12px 4px;scrollbar-width:thin;scrollbar-color:#8a99ac transparent}
+.sponsor-strip .sponsor-banner{display:grid;place-items:center;flex:none;min-width:clamp(134px,17vw,208px);height:var(--art-height)}
+.sponsor-strip .sponsor-banner img{display:block;height:100%;width:auto;max-width:clamp(198px,23vw,300px);object-fit:contain}
+.strip-controls{display:flex;gap:9px;justify-content:flex-end;margin-top:12px}
+.strip-controls[hidden]{display:none}
+.strip-controls button{cursor:pointer;width:44px;height:44px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font:26px/1 sans-serif}
+.strip-controls button:disabled{opacity:.35;cursor:default}

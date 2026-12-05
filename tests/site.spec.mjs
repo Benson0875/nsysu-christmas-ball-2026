@@ -115,7 +115,9 @@ test('mobile archive year has a clear space beside the photo',async({page})=>{
 for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partners.html']) {
  test(`sponsor gallery shows the complete linked lineup on ${route}`, async ({page}) => {
   await page.goto(route);
-  const gallery = page.locator('.sponsor-banner-grid');
+  const home = route.endsWith('index.html');
+  const gallery = page.locator(home ? '.sponsor-strip' : '.sponsor-banner-grid');
+  if(home) await expect(gallery.locator('img').first()).toHaveAttribute('src', /arena_campus.png$/);
   const sponsor = gallery.locator('a').first();
   await expect(sponsor).toHaveAttribute('href', 'https://campus.moba.garena.tw/');
   const links = gallery.locator('a');
@@ -132,6 +134,19 @@ for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partner
    await page.setViewportSize({width, height: 800});
    const tile = await sponsor.boundingBox();
    const grid = await gallery.boundingBox();
+   if(home){
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await gallery.evaluate(el=>el.scrollLeft=0);
+    const next=page.locator('[data-step="1"]'),previous=page.locator('[data-step="-1"]');
+    await expect(previous).toBeDisabled();
+    for(const link of await links.all()){
+     const box=await link.boundingBox();
+     expect(box.height).toBe(tile.height);expect(box.y).toBe(tile.y);
+    }
+    await next.click();await expect.poll(()=>gallery.evaluate(el=>el.scrollLeft)).toBeGreaterThan(0);
+    await previous.click();await expect(previous).toBeDisabled();
+    continue;
+   }
    expect(tile.width).toBeLessThanOrEqual(grid.width / 3);
    for (const slot of await gallery.locator(':scope > *').all()) {
     const box = await slot.boundingBox();
