@@ -5,12 +5,14 @@
 <title>Bingo 摸彩｜2026 中山聖誕舞會</title>
 <link rel="stylesheet" href="bingo.css">
 <main>
-<header><span>2026 中山聖誕舞會</span><h1>Bingo 摸彩</h1></header>
+<header><h1>Bingo 摸彩</h1><span>2026 中山聖誕舞會</span></header>
 <section class="stage" aria-label="抽獎舞台">
-<canvas width="720" height="480" aria-label="手搖金屬網籠摸彩機"></canvas>
-<div><h2>最新球號</h2><output id="latest">—</output><p>剩餘 <strong id="remaining">350</strong> 顆球</p></div>
+<img id="poster" src="poster.png" width="1304" height="406" alt="童話序曲・聖誕舞章，冬夜花房與城堡中的舞會">
+<div class="scene" hidden><canvas width="1000" height="450" aria-label="手搖金屬網籠摸彩機"></canvas>
+<div class="reveal"><h2>最新球號</h2><output id="latest">—</output></div></div>
 </section>
 <form>
+<div class="stock">剩餘球數<strong id="remaining">350</strong></div>
 <label>總球數<input id="total" type="number" min="1" max="10000" required value="350"></label>
 <label>本輪抽幾顆<input id="count" type="number" min="1" required value="1"></label>
 <button id="start" disabled>開始抽獎</button><button id="extra" type="button" disabled>補抽 1 顆</button>

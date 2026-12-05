@@ -3,8 +3,8 @@ const canvas = document.querySelector('canvas');
 const pen = canvas.getContext('2d');
 let angle = 0;
 let frame = 0;
-function paintMachine() {
-  pen.clearRect(0, 0, 720, 480);
+function paintMachine(number, progress = 0) {
+  pen.clearRect(0, 0, canvas.width, canvas.height);
   const project = (x, y, z) => [326 + x + z * .27, 210 + y - z * .12 + x * .09];
   function wire(points, color, width) {
     pen.beginPath();
@@ -24,7 +24,7 @@ function paintMachine() {
   for (let i=0;i<17;i++) {
     const x = (i%6-2.5)*36;
     const phase = i*2.4 + angle;
-    const y = Math.floor(i/6)*32 + 31 - Math.abs(Math.sin(phase))*25;
+    const y = Math.floor(i/6)*27 + 27 - Math.abs(Math.sin(phase))*57;
     const [cx,cy] = project(x + Math.sin(phase)*10, y, Math.cos(phase)*36);
     pen.beginPath(); pen.arc(cx,cy,16,0,Math.PI*2);
     pen.fillStyle = ['#ebc868','#c6655f','#f2e9ca'][i%3]; pen.fill();
@@ -37,19 +37,48 @@ function paintMachine() {
     const t = angle+i*Math.PI/9;
     hoop(a => [162*Math.cos(a),140*Math.sin(a)*Math.cos(t),140*Math.sin(a)*Math.sin(t)]);
   }
+  wire([[143,192],project(-162,0,0)], "#b7a885", 9);
   const tip = project(212,50*Math.cos(angle),50*Math.sin(angle));
   wire([project(162,0,0),project(212,0,0),tip], '#bbb29c', 9);
   wire([tip,[tip[0]+45,tip[1]+5]], '#db9a60', 17);
+  // A brass chute leaves the lower right of the cage and ends in a catch cup.
+  wire([[420,306],[445,331],[809,376],[842,367]], '#493926', 14);
+  wire([[420,302],[445,327],[809,372],[842,363]], '#e1bc7d', 4);
+  if (number == null || progress < .10) return;
+  const travel = Math.min(1, (progress - .10) / .80);
+  const t = travel < .5 ? 2*travel*travel : 1 - 2*(1-travel)**2;
+  const x = 417 + 398*t;
+  const y = t < .07 ? 276 + 27*t/.07 : 303 + 46*(t-.07)/.93;
+  pen.save();
+  pen.translate(x,y);
+  const fill = pen.createRadialGradient(-8,-10,2,0,0,24);
+  fill.addColorStop(0,'#fffdf0');
+  fill.addColorStop(.7,'#f4d491');
+  fill.addColorStop(1,'#ad8044');
+  pen.fillStyle = fill;
+  pen.beginPath(); pen.arc(0,0,24,0,2*Math.PI); pen.fill();
+  pen.rotate((t-1)*Math.PI*4);
+  pen.fillStyle = '#1b2639';
+  pen.font = 'bold 18px system-ui';
+  pen.textAlign = 'center';
+  pen.textBaseline = 'middle';
+  pen.fillText(number,0,1,42);
+  pen.restore();
 }
-function spinMachine(on) {
+function stopMachine() {
   cancelAnimationFrame(frame);
-  if (!on || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let previous = performance.now();
+  paintMachine();
+}
+function rollMachine(number) {
+  stopMachine();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const start = performance.now();
+  const initialAngle = angle;
   function turn(now) {
-    angle += (now-previous)*.003;
-    previous = now;
-    paintMachine();
-    frame = requestAnimationFrame(turn);
+    const progress = Math.min(1, (now-start)/1000);
+    angle = initialAngle + progress*3;
+    paintMachine(number, progress);
+    if (progress < 1) frame = requestAnimationFrame(turn);
   }
   frame = requestAnimationFrame(turn);
 }
