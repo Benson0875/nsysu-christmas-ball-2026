@@ -8,7 +8,7 @@
 
 ## 籌辦團隊
 
-[開啟廠商合作清單](https://nsysu-ball-partner-desk.xavir.chatgpt.site)（限授權帳號登入）
+[開啟廠商合作清單](https://nsysu-ball-partner-desk.xavir.chatgpt.site)（輸入清單密碼即可查看與編輯）
 
 ## Bingo 摸彩
 
