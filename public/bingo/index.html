@@ -19,13 +19,18 @@
 </form>
 <p role="status" id="status"></p>
 <section><h2 id="roundTitle">本輪號碼</h2><div id="results"></div></section>
-<details><summary>歷輪開獎紀錄</summary><div id="history"></div></details>
+<details><summary>歷輪開獎紀錄</summary><p>點選號碼可放回球池。</p><div id="history"></div></details>
 <button id="reset" type="button" disabled>清零</button>
 <dialog id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetWarning">
 <h2 id="resetTitle">確定清零？</h2>
 <p id="resetWarning">將清除整場開獎紀錄，所有號碼都會回到球池。此操作無法復原。</p>
 <button id="cancelReset" type="button" autofocus>取消</button>
 <button id="confirmReset" type="button">確認清零</button>
+</dialog>
+<dialog id="returnDialog" aria-labelledby="returnTitle" aria-describedby="returnWarning">
+<h2 id="returnTitle">放回球池？</h2><p id="returnWarning"></p>
+<button id="cancelReturn" type="button" autofocus>取消</button>
+<button id="confirmReturn" type="button">確認放回</button>
 </dialog>
 </main>
 <script src="machine.js" defer></script><script src="bingo.js" defer></script>
