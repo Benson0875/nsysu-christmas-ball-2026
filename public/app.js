@@ -34,7 +34,7 @@
     }
     controls.addEventListener('click',event=>{
       const button=event.target.closest('button');
-      if(button)strip.scrollBy({left:Number(button.dataset.step)*strip.clientWidth*.85,
+      if(button)strip.scrollBy({left:Number(button.dataset.step)*(strip.clientWidth+parseFloat(getComputedStyle(strip).columnGap)),
         behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     });
     strip.addEventListener('scroll',updateControls,{passive:true});

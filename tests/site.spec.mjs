@@ -130,7 +130,7 @@ for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partner
    await logo.scrollIntoViewIfNeeded();
    await logo.evaluate(image => image.decode());
   }
-  for (const width of [1280, 390]) {
+  for (const width of [1280, 820, 600, 390, 320]) {
    await page.setViewportSize({width, height: 800});
    const tile = await sponsor.boundingBox();
    const grid = await gallery.boundingBox();
@@ -146,6 +146,12 @@ for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partner
     for(const link of await links.all()){
      const box=await link.boundingBox();
      expect(box.height).toBe(tile.height);expect(box.y).toBe(tile.y);
+     const img=link.locator('img'),art=await img.boundingBox();
+     expect(art.y).toBeGreaterThanOrEqual(box.y);
+     expect(art.y+art.height).toBeLessThanOrEqual(box.y+box.height+1);
+     expect(art.x).toBeGreaterThanOrEqual(box.x);
+     expect(art.x+art.width).toBeLessThanOrEqual(box.x+box.width+1);
+     await expect(img).toHaveCSS('object-fit','contain');
     }
     await next.click();await expect.poll(()=>gallery.evaluate(el=>el.scrollLeft)).toBeGreaterThan(0);
     await previous.click();await expect(previous).toBeDisabled();
