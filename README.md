@@ -6,6 +6,10 @@
 
 主辦七系學生 500 元，其他中山學生 600 元。團報與系費優惠、現金繳費規則及入場時段詳見官方表單。歷年照片標示 2025，合作頁的 300 至 350 人為企劃預估。
 
+## 籌辦團隊
+
+[開啟廠商合作清單](https://nsysu-ball-partner-desk.xavir.chatgpt.site)（限授權帳號登入）
+
 ## Bingo 摸彩
 
 [開啟主持人摸彩頁](https://benson0875.github.io/nsysu-christmas-ball-2026/bingo/)
