@@ -117,7 +117,7 @@ for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partner
   await page.goto(route);
   const home = route.endsWith('index.html');
   const gallery = page.locator(home ? '.sponsor-strip' : '.sponsor-banner-grid');
-  if(home) await expect(gallery.locator('img').first()).toHaveAttribute('src', /arena_campus.png$/);
+  if(home) await expect(gallery.locator('img').first()).toHaveAttribute('src', /arena_of_valor\.png$/);
   const sponsor = gallery.locator('a').first();
   await expect(sponsor).toHaveAttribute('href', 'https://campus.moba.garena.tw/');
   const links = gallery.locator('a');
