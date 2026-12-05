@@ -22,6 +22,26 @@
     const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('is-revealed');observer.unobserve(entry.target);}},{threshold:.15});
     revealTargets.forEach(el=>observer.observe(el));
   }
+  const strip=document.getElementById('home-sponsors');
+  if(strip){
+    const controls=strip.nextElementSibling;
+    const [previous,next]=controls.querySelectorAll('button');
+    function updateControls(){
+      const max=strip.scrollWidth-strip.clientWidth;
+      controls.hidden=max<2;
+      previous.disabled=strip.scrollLeft<2;
+      next.disabled=strip.scrollLeft>=max-2;
+    }
+    controls.addEventListener('click',event=>{
+      const button=event.target.closest('button');
+      if(button)strip.scrollBy({left:Number(button.dataset.step)*strip.clientWidth*.85,
+        behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    });
+    strip.addEventListener('scroll',updateControls,{passive:true});
+    strip.addEventListener('load',updateControls,true);
+    new ResizeObserver(updateControls).observe(strip);
+    updateControls();
+  }
   // Integration hook only. No analytics service, cookies or network collection.
   const track=(name)=>document.dispatchEvent(new CustomEvent('event:interaction',{detail:{name,path:location.pathname}}));
   document.addEventListener('click',e=>{

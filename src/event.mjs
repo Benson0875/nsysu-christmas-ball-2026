@@ -12,6 +12,8 @@ export const event = {
       name: { zh: '傳說對決', en: 'Arena of Valor' },
       logoFile: 'arena_of_valor.png',
       bannerFile: 'arena_of_valor.png',
+      homeBannerFile: 'arena_campus.png',
+      homeBannerAlt: { zh: '傳說對決・校園英雄榜', en: 'Arena of Valor · Campus Heroes' },
       url: 'https://campus.moba.garena.tw/',
     },
     {
