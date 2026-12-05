@@ -52,3 +52,37 @@ test('poster gives way to the stage and an interrupted rolling ball keeps its nu
   await expect(page.locator('#latest')).toHaveText(String(reserved));
   await expect(page.locator('.complete .ball')).toHaveText(String(reserved));
 });
+
+test('balls wait on the shelf for the whole round and reset needs confirmation', async ({page}) => {
+  await page.goto('bingo/');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('摸彩');
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now()+2000));
+  await page.locator('#count').fill('3');
+  await page.locator('#start').click();
+  await expect(page.locator('#status')).toHaveText('開獎中…');
+  await expect(page.locator('#reset')).toBeDisabled();
+  // Sample the interiors of the three occupied canvas slots, above the shelf.
+  const shelf = () => page.locator('canvas').evaluate(canvas => {
+    const ctx = canvas.getContext('2d');
+    return [920,869,818].map(x => ctx.getImageData(x,352,1,1).data[3] > 0);
+  });
+  for (let n=1;n<=3;n++) {
+    await page.clock.runFor(1000);
+    await expect(page.locator('.ball')).toHaveCount(n);
+    expect(await shelf()).toEqual([1,2,3].map(slot => slot <= n));
+  }
+  await page.clock.runFor(2000);
+  expect(await shelf()).toEqual([false,false,false]);
+  await expect(page.locator('.complete .ball')).toHaveCount(3);
+  await page.locator('#reset').click();
+  await page.locator('#cancelReset').click();
+  await expect(page.locator('#remaining')).toHaveText('347');
+  await page.locator('#reset').click();
+  await page.locator('#confirmReset').click();
+  await expect(page.locator('#poster')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('#remaining')).toHaveText('350');
+  await expect(page.locator('.ball')).toHaveCount(0);
+  await expect(page.locator('#reset')).toBeDisabled();
+});

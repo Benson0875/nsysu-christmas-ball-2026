@@ -2,10 +2,10 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bingo 摸彩｜2026 中山聖誕舞會</title>
+<title>摸彩｜2026 中山聖誕舞會</title>
 <link rel="stylesheet" href="bingo.css">
 <main>
-<header><h1>Bingo 摸彩</h1><span>2026 中山聖誕舞會</span></header>
+<header><h1>摸彩</h1><span>2026 中山聖誕舞會</span></header>
 <section class="stage" aria-label="抽獎舞台">
 <img id="poster" src="poster.png" width="1304" height="406" alt="童話序曲・聖誕舞章，冬夜花房與城堡中的舞會">
 <div class="scene" hidden><canvas width="1000" height="450" aria-label="手搖金屬網籠摸彩機"></canvas>
@@ -20,6 +20,13 @@
 <p role="status" id="status"></p>
 <section><h2 id="roundTitle">本輪號碼</h2><div id="results"></div></section>
 <details><summary>歷輪開獎紀錄</summary><div id="history"></div></details>
+<button id="reset" type="button" disabled>清零</button>
+<dialog id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetWarning">
+<h2 id="resetTitle">確定清零？</h2>
+<p id="resetWarning">將清除整場開獎紀錄，所有號碼都會回到球池。此操作無法復原。</p>
+<button id="cancelReset" type="button" autofocus>取消</button>
+<button id="confirmReset" type="button">確認清零</button>
+</dialog>
 </main>
 <script src="machine.js" defer></script><script src="bingo.js" defer></script>
 </html>

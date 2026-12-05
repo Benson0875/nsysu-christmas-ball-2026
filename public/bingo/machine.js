@@ -3,6 +3,37 @@ const canvas = document.querySelector('canvas');
 const pen = canvas.getContext('2d');
 let angle = 0;
 let frame = 0;
+let parked = [];
+const perShelf = 8;
+
+function placeOnShelf(index) {
+  return {x:920 - (index % perShelf)*51, y:366 + Math.floor(index/perShelf)*52};
+}
+
+function paintBall(number, x, y, rotation) {
+  pen.save();
+  pen.translate(x,y);
+  const fill = pen.createRadialGradient(-8,-10,2,0,0,24);
+  fill.addColorStop(0,'#fffdf0');
+  fill.addColorStop(.7,'#f4d491');
+  fill.addColorStop(1,'#ad8044');
+  pen.fillStyle = fill;
+  pen.beginPath(); pen.arc(0,0,24,0,2*Math.PI); pen.fill();
+  pen.rotate(rotation);
+  pen.fillStyle = '#1b2639';
+  pen.font = 'bold 18px system-ui';
+  pen.textAlign = 'center';
+  pen.textBaseline = 'middle';
+  pen.fillText(number,0,1,42);
+  pen.restore();
+}
+
+function showParked(numbers) {
+  parked = numbers;
+  const height = Math.max(450, placeOnShelf(numbers.length).y + 42);
+  if (canvas.height !== height) canvas.height = height;
+  paintMachine();
+}
 function paintMachine(number, progress = 0) {
   pen.clearRect(0, 0, canvas.width, canvas.height);
   const project = (x, y, z) => [326 + x + z * .27, 210 + y - z * .12 + x * .09];
@@ -41,29 +72,32 @@ function paintMachine(number, progress = 0) {
   const tip = project(212,50*Math.cos(angle),50*Math.sin(angle));
   wire([project(162,0,0),project(212,0,0),tip], '#bbb29c', 9);
   wire([tip,[tip[0]+45,tip[1]+5]], '#db9a60', 17);
-  // A brass chute leaves the lower right of the cage and ends in a catch cup.
-  wire([[420,306],[445,331],[809,376],[842,367]], '#493926', 14);
-  wire([[420,302],[445,327],[809,372],[842,363]], '#e1bc7d', 4);
-  if (number == null || progress < .10) return;
-  const travel = Math.min(1, (progress - .10) / .80);
-  const t = travel < .5 ? 2*travel*travel : 1 - 2*(1-travel)**2;
-  const x = 417 + 398*t;
-  const y = t < .07 ? 276 + 27*t/.07 : 303 + 46*(t-.07)/.93;
-  pen.save();
-  pen.translate(x,y);
-  const fill = pen.createRadialGradient(-8,-10,2,0,0,24);
-  fill.addColorStop(0,'#fffdf0');
-  fill.addColorStop(.7,'#f4d491');
-  fill.addColorStop(1,'#ad8044');
-  pen.fillStyle = fill;
-  pen.beginPath(); pen.arc(0,0,24,0,2*Math.PI); pen.fill();
-  pen.rotate((t-1)*Math.PI*4);
-  pen.fillStyle = '#1b2639';
-  pen.font = 'bold 18px system-ui';
-  pen.textAlign = 'center';
-  pen.textBaseline = 'middle';
-  pen.fillText(number,0,1,42);
-  pen.restore();
+  // Each shelf fills from the far end toward the chute.
+  wire([[420,306],[445,331],[534,390]], '#493926', 12);
+  wire([[420,302],[445,327],[534,386]], '#e1bc7d', 4);
+  const lastShelf = Math.floor(Math.max(0, parked.length - (number == null ? 1 : 0))/perShelf);
+  for (let row = 0; row <= lastShelf; row++) {
+    const y = 390 + row*52;
+    wire([[532,y],[943,y],[950,y-12]], '#a48554', 5);
+  }
+  parked.forEach((ball,index) => {
+    const {x,y} = placeOnShelf(index);
+    paintBall(ball,x,y,0);
+  });
+  if (number == null || progress < .1) return;
+  const target = placeOnShelf(parked.length);
+  const t = Math.min(1, (progress-.1)/.8);
+  let x, y;
+  if (t < .4) {
+    const down = t/.4;
+    x = 417 + 117*down;
+    y = 278 + (target.y-278)*down;
+  } else {
+    const along = (t-.4)/.6;
+    x = 534 + (target.x-534)*along;
+    y = target.y;
+  }
+  paintBall(number,x,y,(t-1)*Math.PI*4);
 }
 function stopMachine() {
   cancelAnimationFrame(frame);
