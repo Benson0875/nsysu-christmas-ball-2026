@@ -117,9 +117,8 @@ for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partner
   await page.goto(route);
   const home = route.endsWith('index.html');
   const gallery = page.locator(home ? '.sponsor-strip' : '.sponsor-banner-grid');
-  if(home) await expect(gallery.locator('img').first()).toHaveAttribute('src', /arena_of_valor\.png$/);
   const sponsor = gallery.locator('a').first();
-  await expect(sponsor).toHaveAttribute('href', 'https://campus.moba.garena.tw/');
+  await expect(gallery.locator('a[href*="campus.moba.garena.tw"]')).toHaveCount(0);
   const links = gallery.locator('a');
   await expect(links).toHaveCount(event.sponsors.length);
   await expect(gallery.getByRole('link', {name: 'WeMo Scooter'})).toHaveAttribute('href', 'https://www.wemoscooter.com/4register');
