@@ -139,10 +139,17 @@ for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partner
     await gallery.evaluate(el=>el.scrollLeft=0);
     const next=page.locator('[data-step="1"]'),previous=page.locator('[data-step="-1"]');
     await expect(previous).toBeDisabled();
-    const left=await previous.boundingBox(),right=await next.boundingBox();
-    expect(left.x+left.width).toBeLessThanOrEqual(grid.x+1);
-    expect(right.x).toBeGreaterThanOrEqual(grid.x+grid.width-1);
-    for(const control of [left,right])expect(control.y+control.height/2).toBeCloseTo(grid.y+grid.height/2,0);
+    if(width>700){
+     const left=await previous.boundingBox(),right=await next.boundingBox();
+     expect(left.x+left.width).toBeLessThanOrEqual(grid.x+1);
+     expect(right.x).toBeGreaterThanOrEqual(grid.x+grid.width-1);
+     for(const control of [left,right])expect(control.y+control.height/2).toBeCloseTo(grid.y+grid.height/2,0);
+    }else{
+     await expect(next).toBeHidden();await expect(previous).toBeHidden();
+     await expect(gallery).toHaveCSS('scroll-snap-type','none');
+     const fourth=await links.nth(3).boundingBox();
+     expect(fourth.x+fourth.width).toBeLessThanOrEqual(grid.x+grid.width+1);
+    }
     for(const link of await links.all()){
      const box=await link.boundingBox();
      expect(box.height).toBe(tile.height);expect(box.y).toBe(tile.y);
@@ -153,6 +160,7 @@ for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partner
      expect(art.x+art.width).toBeLessThanOrEqual(box.x+box.width+1);
      await expect(img).toHaveCSS('object-fit','contain');
     }
+    if(width<=700)continue;
     await next.click();await expect.poll(()=>gallery.evaluate(el=>el.scrollLeft)).toBeGreaterThan(0);
     await previous.click();await expect(previous).toBeDisabled();
     continue;
