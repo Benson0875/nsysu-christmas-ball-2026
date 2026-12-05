@@ -139,6 +139,10 @@ for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partner
     await gallery.evaluate(el=>el.scrollLeft=0);
     const next=page.locator('[data-step="1"]'),previous=page.locator('[data-step="-1"]');
     await expect(previous).toBeDisabled();
+    const left=await previous.boundingBox(),right=await next.boundingBox();
+    expect(left.x+left.width).toBeLessThanOrEqual(grid.x+1);
+    expect(right.x).toBeGreaterThanOrEqual(grid.x+grid.width-1);
+    for(const control of [left,right])expect(control.y+control.height/2).toBeCloseTo(grid.y+grid.height/2,0);
     for(const link of await links.all()){
      const box=await link.boundingBox();
      expect(box.height).toBe(tile.height);expect(box.y).toBe(tile.y);

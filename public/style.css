@@ -171,7 +171,14 @@ html:lang(en) .hero h1{font-size:clamp(40px,4.2vw,65px);letter-spacing:0;line-he
 .sponsor-strip{--art-height:clamp(96px,11vw,148px);display:flex;align-items:stretch;gap:clamp(32px,4vw,64px);overflow-x:auto;overscroll-behavior-x:contain;padding:12px 4px;scrollbar-width:thin;scrollbar-color:#8a99ac transparent}
 .sponsor-strip .sponsor-banner{display:grid;place-items:center;flex:none;min-width:clamp(134px,17vw,208px);height:var(--art-height)}
 .sponsor-strip .sponsor-banner img{display:block;height:100%;width:auto;max-width:clamp(198px,23vw,300px);object-fit:contain}
-.strip-controls{display:flex;gap:9px;justify-content:flex-end;margin-top:12px}
-.strip-controls[hidden]{display:none}
-.strip-controls button{cursor:pointer;width:44px;height:44px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font:26px/1 sans-serif}
-.strip-controls button:disabled{opacity:.35;cursor:default}
+.sponsor-carousel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:clamp(2px,1vw,16px)}
+.sponsor-carousel .sponsor-strip{grid-column:2;grid-row:1;min-width:0}
+.js .sponsor-carousel .sponsor-strip{scrollbar-width:none}
+.js .sponsor-carousel .sponsor-strip::-webkit-scrollbar{display:none}
+.strip-arrow{grid-row:1;display:grid;place-items:center;width:44px;height:48px;border:0;background:transparent;color:inherit;cursor:pointer}
+.strip-arrow[data-step="-1"]{grid-column:1}
+.strip-arrow[data-step="1"]{grid-column:3}
+.strip-arrow span{width:15px;height:15px;border-top:3px solid currentColor;border-right:3px solid currentColor;transform:rotate(45deg)}
+.strip-arrow[data-step="-1"] span{transform:rotate(-135deg)}
+.strip-arrow:disabled{opacity:.35;cursor:default}
+.strip-arrow[hidden]{display:none}
