@@ -87,3 +87,27 @@ test('balls wait on the shelf for the whole round and reset needs confirmation',
   await expect(page.locator('.ball')).toHaveCount(0);
   await expect(page.locator('#reset')).toBeDisabled();
 });
+
+test('return needs confirmation per occurrence and survives reopening', async ({page}) => {
+  await page.goto('bingo/');
+  await page.locator('#total').fill('1');
+  await page.locator('#start').click();
+  await expect(page.locator('.complete .ball')).toHaveText('1');
+  await page.locator('summary').click();
+  const entry = page.locator('#history button').first();
+  await entry.click();
+  await page.locator('#cancelReturn').click();
+  await expect(page.locator('#remaining')).toHaveText('0');
+  await entry.click();
+  await page.locator('#confirmReturn').click();
+  await expect(entry).toBeDisabled();
+  await expect(page.locator('#remaining')).toHaveText('1');
+  await page.reload();
+  await page.locator('#start').click();
+  await expect(page.locator('#roundTitle')).toContainText('2');
+  await expect(page.locator('.complete .ball')).toHaveText('1');
+  if (!await page.locator('details').evaluate(d => d.open)) await page.locator('summary').click();
+  await expect(entry).toHaveText('1 已放回');
+  await expect(entry).toBeDisabled();
+  await expect(page.locator('#history button').last()).toBeEnabled();
+});

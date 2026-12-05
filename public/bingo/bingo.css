@@ -42,3 +42,5 @@ dialog::backdrop {background:#050a11c9}
 dialog p {line-height:1.7}
 dialog button {width:auto}
 #confirmReset {background:#712e34;color:white}
+
+#history button {margin:0 6px 6px 0;background:#1c342e;color:var(--ivory);width:auto}

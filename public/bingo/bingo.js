@@ -5,6 +5,7 @@ let busy = false;
 let failed = false;
 let clearShelfTimer;
 let resetSnapshot;
+let returnChoice;
 
 function load() {
   const saved = localStorage.getItem(key);
@@ -39,13 +40,33 @@ function render() {
     return ball;
   }));
   $('results').classList.toggle('complete', Boolean(current.length && !game.pending));
-  $('history').replaceChildren(...rounds.slice(0,-1).map((numbers,i) => {
-    const line = document.createElement('p');
-    line.textContent = '第 ' + (i+1) + ' 輪　' + numbers.join('、');
-    return line;
-  }));
+  if (document.querySelector('details').open) renderHistory();
   $('status').textContent = failed ? '無法讀取或保存進度，請先檢查瀏覽器儲存空間並重新開啟。'
     : game?.pending ? '開獎中…' : left === 0 ? '球池已抽完。' : '';
+}
+
+function renderHistory() {
+  const rounds = game?.rounds ?? [];
+  $('history').replaceChildren(...rounds.map((numbers,round) => {
+    const group = document.createElement('section');
+    const heading = document.createElement('h3');
+    heading.textContent = '第 ' + (round+1) + ' 輪';
+    group.append(heading);
+    numbers.forEach((number,index) => {
+      const button = document.createElement('button');
+      const returned = game.returned?.[round + '/' + index];
+      button.type = 'button';
+      button.textContent = returned ? number + ' 已放回' : number;
+      button.disabled = Boolean(returned || busy || failed || game.pending);
+      button.onclick = () => {
+        returnChoice = {round,index,number,snapshot:JSON.stringify(game)};
+        $('returnWarning').textContent = '將第 ' + (round+1) + ' 輪的 ' + number + ' 號放回球池？放回後可能再次抽中。';
+        $('returnDialog').showModal();
+      };
+      group.append(button);
+    });
+    return group;
+  }));
 }
 
 function save() {
@@ -69,6 +90,17 @@ async function draw(action) {
       load();
       render();
       if (!lock) return;
+      if (action === 'return') {
+        const {round,index,number,snapshot} = returnChoice;
+        const entry = round + '/' + index;
+        if (!game || game.pending || JSON.stringify(game) !== snapshot ||
+            game.rounds[round]?.[index] !== number || game.returned?.[entry] || game.pool.includes(number)) return;
+        game.returned ??= {};
+        game.returned[entry] = true;
+        game.pool.push(number);
+        save();
+        return;
+      }
       if (action === 'reset') {
         if (!game || game.pending || JSON.stringify(game) !== resetSnapshot) return;
         localStorage.removeItem(key);
@@ -122,6 +154,12 @@ document.querySelector('form').addEventListener('submit', event => {
   draw('round');
 });
 $('extra').addEventListener('click', () => draw('extra'));
+document.querySelector('details').addEventListener('toggle', renderHistory);
+$('cancelReturn').addEventListener('click', () => $('returnDialog').close());
+$('confirmReturn').addEventListener('click', () => {
+  $('returnDialog').close();
+  draw('return');
+});
 $('reset').addEventListener('click', () => {
   resetSnapshot = JSON.stringify(game);
   $('resetDialog').showModal();
@@ -133,6 +171,7 @@ $('confirmReset').addEventListener('click', () => {
 });
 window.addEventListener('storage', event => {
   if (event.key !== key) return;
+  if ($('returnDialog').open) $('returnDialog').close();
   if ($('resetDialog').open) $('resetDialog').close();
   if (event.newValue === null) document.querySelector('form').reset();
   draw('resume');
