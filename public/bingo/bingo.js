@@ -15,6 +15,8 @@ function render() {
   if (game) $('total').value = game.total;
   const left = game?.pool.length ?? Number($('total').value);
   const locked = failed || busy || Boolean(game?.pending);
+  $('poster').hidden = rounds.length > 0;
+  document.querySelector('.scene').hidden = !rounds.length;
   $('remaining').textContent = left;
   $('total').disabled = locked || Boolean(game);
   $('count').disabled = locked || left === 0;
@@ -71,10 +73,19 @@ async function draw(action) {
         game.pending = amount;
         save();
       }
-      spinMachine(true);
+
       while (game.pending > 0) {
+        // Reserve the visual result before it leaves the cage, including after a reload.
+        if (game.rolling == null) {
+          game.rolling = game.pool[randomIndex(game.pool.length)];
+          save();
+        }
+        rollMachine(game.rolling);
         await new Promise(resolve => setTimeout(resolve, 1000));
-        const [ball] = game.pool.splice(randomIndex(game.pool.length),1);
+        const index = game.pool.indexOf(game.rolling);
+        if (index < 0) throw new Error('Reserved ball missing from pool');
+        const [ball] = game.pool.splice(index, 1);
+        delete game.rolling;
         game.rounds.at(-1).push(ball);
         game.pending--;
         save();
@@ -85,7 +96,7 @@ async function draw(action) {
     try { load(); } catch { game = null; }
   } finally {
     busy = false;
-    spinMachine(false);
+    stopMachine();
     render();
   }
 }

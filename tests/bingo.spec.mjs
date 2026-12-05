@@ -32,3 +32,23 @@ test('350 balls across a round, a supplemental draw, reload and exhaustion', asy
   await expect(page.locator('#extra')).toBeDisabled();
   await expect(page.locator('#start')).toBeDisabled();
 });
+
+test('poster gives way to the stage and an interrupted rolling ball keeps its number', async ({page}) => {
+  const storageKey = 'nsysu-christmas-2026-bingo-v1';
+  await page.goto('bingo/');
+  await expect(page.locator('#poster')).toBeVisible();
+  await expect(page.locator('.scene')).toBeHidden();
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now()+2000));
+  await page.locator('#start').click();
+  await expect(page.locator('.scene')).toBeVisible();
+  await expect(page.locator('#poster')).toBeHidden();
+  const reserved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)).rolling, storageKey);
+  expect(reserved).toBeGreaterThan(0);
+  await page.clock.runFor(480);
+  await page.reload();
+  await expect(page.locator('#status')).toHaveText('開獎中…');
+  await page.clock.runFor(1000);
+  await expect(page.locator('#latest')).toHaveText(String(reserved));
+  await expect(page.locator('.complete .ball')).toHaveText(String(reserved));
+});
