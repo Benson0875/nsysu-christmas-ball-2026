@@ -147,12 +147,19 @@ for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partner
     }else{
      await expect(next).toBeHidden();await expect(previous).toBeHidden();
      await expect(gallery).toHaveCSS('scroll-snap-type','none');
-     const fourth=await links.nth(3).boundingBox();
-     expect(fourth.x+fourth.width).toBeLessThanOrEqual(grid.x+grid.width+1);
+     const slots=await links.evaluateAll(items=>items.map(el=>el.getBoundingClientRect().toJSON()));
+     expect(new Set(slots.map(box=>box.x)).size).toBe(3);
+     expect(new Set(slots.map(box=>box.y)).size).toBe(Math.ceil(slots.length/3));
+     for(const [i,box] of slots.entries()){
+      expect(box.y).toBe(slots[i-i%3].y);
+      expect(box.x).toBe(slots[i%3].x);
+      expect(box.x+box.width).toBeLessThanOrEqual(grid.x+grid.width+1);
+     }
+     expect(await gallery.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
     }
     for(const link of await links.all()){
      const box=await link.boundingBox();
-     expect(box.height).toBe(tile.height);expect(box.y).toBe(tile.y);
+     expect(box.height).toBe(tile.height);if(width>700)expect(box.y).toBe(tile.y);
      const img=link.locator('img'),art=await img.boundingBox();
      expect(art.y).toBeGreaterThanOrEqual(box.y);
      expect(art.y+art.height).toBeLessThanOrEqual(box.y+box.height+1);
