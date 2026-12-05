@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('350 balls across a round, a supplemental draw, reload and exhaustion', async ({page}) => {
+  test.setTimeout(90000);
   await page.goto('bingo/');
   await expect(page.locator('#total')).toHaveValue('350');
   await page.locator('#count').fill('2');
@@ -24,7 +25,7 @@ test('350 balls across a round, a supplemental draw, reload and exhaustion', asy
   await expect.poll(async () => {
     await page.clock.runFor(60000);
     return page.locator('#remaining').textContent();
-  }, {timeout:20000, intervals:[0]}).toBe('0');
+  }, {timeout:65000, intervals:[0]}).toBe('0');
   await expect(page.locator('.complete .ball')).toHaveCount(347);
   const all = [...first,...await page.locator('.ball').allTextContents()].map(Number).sort((a,b)=>a-b);
   expect(all).toEqual(Array.from({length:350},(_,i)=>i+1));

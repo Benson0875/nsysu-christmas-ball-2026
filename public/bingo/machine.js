@@ -4,6 +4,7 @@ const pen = canvas.getContext('2d');
 let angle = 0;
 let frame = 0;
 let parked = [];
+let parkedCount = 0;
 const perShelf = 8;
 
 function placeOnShelf(index) {
@@ -29,7 +30,9 @@ function paintBall(number, x, y, rotation) {
 }
 
 function showParked(numbers) {
+  if (parkedCount === numbers.length && (!numbers.length || parked === numbers)) return;
   parked = numbers;
+  parkedCount = numbers.length;
   const height = Math.max(450, placeOnShelf(numbers.length).y + 42);
   if (canvas.height !== height) canvas.height = height;
   paintMachine();
@@ -104,7 +107,7 @@ function stopMachine() {
   paintMachine();
 }
 function rollMachine(number) {
-  stopMachine();
+  cancelAnimationFrame(frame);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const start = performance.now();
   const initialAngle = angle;
