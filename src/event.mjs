@@ -82,6 +82,11 @@ export const event = {
       url: 'https://www.instagram.com/ns.a11.chunde?bqrl=czMyemdpOXE4dzRl&utm_source=qr',
     },
     {
+      name: { zh: 'Red Bull 紅牛', en: 'Red Bull' },
+      logoFile: 'red_bull_wiiings.png', bannerFile: 'red_bull_wiiings.png',
+      url: 'https://www.instagram.com/redbull/',
+    },
+    {
       name: { zh: 'KIRIN', en: 'KIRIN' },
       logoFile: 'kirin_cutout.webp', bannerFile: 'kirin_cutout.webp',
       bannerAlt: { zh: 'KIRIN｜禁止酒駕，未滿十八歲禁止飲酒', en: 'KIRIN. Do not drink and drive. No drinking under 18.' },
