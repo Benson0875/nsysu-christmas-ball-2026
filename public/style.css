@@ -188,6 +188,6 @@ html:lang(en) .hero h1{font-size:clamp(40px,4.2vw,65px);letter-spacing:0;line-he
 @media(max-width:700px){
  .sponsor-carousel{display:block}
  .sponsor-carousel .strip-arrow{display:none}
- .sponsor-strip{--count:4;--gap:clamp(4px,1.5vw,10px);scroll-snap-type:none;grid-template-rows:clamp(66px,18vw,100px)}
+ .sponsor-strip{--gap:clamp(6px,2vw,14px);grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:clamp(68px,20vw,112px);overflow:visible;scroll-snap-type:none}
  .sponsor-strip .sponsor-banner{padding:1px}
 }
