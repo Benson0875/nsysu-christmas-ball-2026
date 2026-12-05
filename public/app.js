@@ -24,11 +24,11 @@
   }
   const strip=document.getElementById('home-sponsors');
   if(strip){
-    const controls=strip.nextElementSibling;
+    const controls=strip.parentElement;
     const [previous,next]=controls.querySelectorAll('button');
     function updateControls(){
       const max=strip.scrollWidth-strip.clientWidth;
-      controls.hidden=max<2;
+      previous.hidden=next.hidden=max<2;
       previous.disabled=strip.scrollLeft<2;
       next.disabled=strip.scrollLeft>=max-2;
     }
