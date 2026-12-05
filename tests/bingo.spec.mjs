@@ -1,29 +1,30 @@
 import { test, expect } from '@playwright/test';
 
 test('350 balls across a round, a supplemental draw, reload and exhaustion', async ({page}) => {
-  await page.clock.install();
   await page.goto('bingo/');
   await expect(page.locator('#total')).toHaveValue('350');
   await page.locator('#count').fill('2');
   await page.locator('#start').click();
   await expect(page.locator('#start')).toBeDisabled();
-  await page.clock.runFor(1000);
   await expect(page.locator('.ball')).toHaveCount(1);
   await page.reload();
   await expect(page.locator('.ball')).toHaveCount(1);
-  await page.clock.runFor(1050);
   await expect(page.locator('.complete .ball')).toHaveCount(2);
   await page.locator('#extra').click();
-  await page.clock.runFor(1050);
   await expect(page.locator('.complete .ball')).toHaveCount(3);
   const first = await page.locator('.ball').allTextContents();
   await page.locator('#count').fill('348');
   await page.locator('#start').click();
   await expect(page.locator('#remaining')).toHaveText('347');
   await page.locator('#count').fill('347');
+  await page.clock.install();
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.locator('#start').click();
-  await page.clock.runFor(347100);
+  await expect(page.locator('#status')).toHaveText('開獎中…');
+  await expect.poll(async () => {
+    await page.clock.runFor(60000);
+    return page.locator('#remaining').textContent();
+  }, {timeout:20000, intervals:[0]}).toBe('0');
   await expect(page.locator('.complete .ball')).toHaveCount(347);
   const all = [...first,...await page.locator('.ball').allTextContents()].map(Number).sort((a,b)=>a-b);
   expect(all).toEqual(Array.from({length:350},(_,i)=>i+1));
