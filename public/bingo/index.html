@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo 摸彩｜2026 中山聖誕舞會</title>
+<link rel="stylesheet" href="bingo.css">
+<main>
+<header><span>2026 中山聖誕舞會</span><h1>Bingo 摸彩</h1></header>
+<section class="stage" aria-label="抽獎舞台">
+<canvas width="720" height="480" aria-label="手搖金屬網籠摸彩機"></canvas>
+<div><h2>最新球號</h2><output id="latest">—</output><p>剩餘 <strong id="remaining">350</strong> 顆球</p></div>
+</section>
+<form>
+<label>總球數<input id="total" type="number" min="1" max="10000" required value="350"></label>
+<label>本輪抽幾顆<input id="count" type="number" min="1" required value="1"></label>
+<button id="start" disabled>開始抽獎</button><button id="extra" type="button" disabled>補抽 1 顆</button>
+</form>
+<p role="status" id="status"></p>
+<section><h2 id="roundTitle">本輪號碼</h2><div id="results"></div></section>
+<details><summary>歷輪開獎紀錄</summary><div id="history"></div></details>
+</main>
+<script src="machine.js" defer></script><script src="bingo.js" defer></script>
+</html>
