@@ -79,6 +79,11 @@ export const event = {
       url: 'https://www.instagram.com/redbull/',
     },
     {
+      name: { zh: 'MOON NAIL ART', en: 'MOON NAIL ART' },
+      logoFile: 'moon_nail_art.png', bannerFile: 'moon_nail_art.png',
+      url: 'https://www.instagram.com/moon.str_nails?gwpx=N3Ryejc1c2N2YzR',
+    },
+    {
       name: { zh: 'KIRIN', en: 'KIRIN' },
       logoFile: 'kirin_cutout.webp', bannerFile: 'kirin_cutout.webp',
       bannerAlt: { zh: 'KIRIN｜禁止酒駕，未滿十八歲禁止飲酒', en: 'KIRIN. Do not drink and drive. No drinking under 18.' },
