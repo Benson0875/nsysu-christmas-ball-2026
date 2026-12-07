@@ -69,6 +69,22 @@ test('no JavaScript keeps mobile navigation and registration available',async({b
 test('partner acknowledgement, real contact and no fake partners',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('partners.html');await expect(page.locator('h1')).toHaveText('感謝所有一起攜手相伴的合作品牌');await expect(page.locator('.partner-audience,.forecast')).toHaveCount(0);await expect(page.locator('[data-track="sponsor_contact"]')).toHaveAttribute('href','https://www.instagram.com/serendipity20.26/');await expect(page.locator('.partner-card')).toHaveCount(0);expect(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior)).toBe('auto');
 });
+test('Chinese partner heading fits its two intended lines',async({page})=>{
+ await page.goto('partners.html');
+ await page.evaluate(()=>document.fonts.ready);
+ const heading=page.locator('.partner-hero h1');
+ for(const width of [320,390,800,1280]){
+  await page.setViewportSize({width,height:844});
+  const lines=await heading.evaluate(element=>Array.from(element.childNodes)
+   .filter(node=>node.nodeType===Node.TEXT_NODE)
+   .map(node=>{
+    const range=document.createRange();
+    range.selectNodeContents(node);
+    return {text:node.textContent,rows:range.getClientRects().length};
+   }));
+  expect(lines).toEqual([{text:'感謝所有一起',rows:1},{text:'攜手相伴的合作品牌',rows:1}]);
+ }
+});
 for(const locale of ['zh','en'])for(const route of routes)test(`accessibility ${locale} ${route}`,async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto(`${locale==='en'?'en/':''}${route}.html`);await page.evaluate(()=>document.fonts.ready);const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(result.violations).toEqual([]);
 });

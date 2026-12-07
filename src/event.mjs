@@ -157,7 +157,7 @@ export const copy = {
       ['報名或活動問題要問誰？','可私訊官方 Instagram @serendipity20.26，最新規則請以報名表與官方公告為準。'],
       ['現場有什麼注意事項？','報名表註明現場提供酒水，建議先用餐。未滿 18 歲請勿飲酒，飲酒後請勿開車。場地清潔費等規範請先閱讀報名表。'],
     ],
-    partnerKicker:'品牌合作',partnerTitle:'感謝所有一起攜手相伴的合作品牌',
+    partnerKicker:'品牌合作',partnerTitle:'感謝所有一起<br>攜手相伴的合作品牌',
     partnerIntro:'活動由七系與學程學生籌辦，面向中山大學全體學生。合作可涵蓋活動網站、Instagram 與當晚現場。',
     partnerListTitle:'合作品牌',partnerEmptyBody:'確認合作後，將在此公布品牌與合作內容。',
     partnershipTitle:'可以怎麼合作',partnershipBody:'以下為提案中的合作方向。曝光位置、次數與執行內容，依雙方確認的合作方案安排。',
