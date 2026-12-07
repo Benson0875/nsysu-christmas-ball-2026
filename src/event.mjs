@@ -94,6 +94,11 @@ export const event = {
       url: 'https://www.instagram.com/yi_gou_liang_gou/',
     },
     {
+      name: { zh: 'DOT[S].', en: 'DOT[S].' },
+      logoFile: 'dots_hair.png', bannerFile: 'dots_hair.png',
+      url: 'https://www.instagram.com/dotshair.official/',
+    },
+    {
       name: { zh: 'KIRIN', en: 'KIRIN' },
       logoFile: 'kirin_cutout.webp', bannerFile: 'kirin_cutout.webp',
       bannerAlt: { zh: 'KIRIN｜禁止酒駕，未滿十八歲禁止飲酒', en: 'KIRIN. Do not drink and drive. No drinking under 18.' },
