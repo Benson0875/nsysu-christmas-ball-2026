@@ -89,6 +89,11 @@ export const event = {
       url: 'https://www.see-box.com/page/product/index.asp',
     },
     {
+      name: { zh: '一狗兩狗', en: 'Yi Gou Liang Gou' },
+      logoFile: 'yi_gou_liang_gou.png', bannerFile: 'yi_gou_liang_gou.png',
+      url: 'https://www.instagram.com/yi_gou_liang_gou/',
+    },
+    {
       name: { zh: 'KIRIN', en: 'KIRIN' },
       logoFile: 'kirin_cutout.webp', bannerFile: 'kirin_cutout.webp',
       bannerAlt: { zh: 'KIRIN｜禁止酒駕，未滿十八歲禁止飲酒', en: 'KIRIN. Do not drink and drive. No drinking under 18.' },
