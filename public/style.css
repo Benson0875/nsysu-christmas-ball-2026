@@ -191,3 +191,7 @@ html:lang(en) .hero h1{font-size:clamp(40px,4.2vw,65px);letter-spacing:0;line-he
  .sponsor-strip{--count:3;--gap:clamp(6px,2vw,14px);grid-template-rows:clamp(68px,20vw,112px);scroll-snap-type:none}
  .sponsor-strip .sponsor-banner{padding:1px}
 }
+
+.sponsor-banner img[src$="/yi_gou_liang_gou.png"]{
+ filter:drop-shadow(1px 0 0 #edeadd) drop-shadow(-1px 0 0 #edeadd) drop-shadow(0 1px 0 #edeadd) drop-shadow(0 -1px 0 #edeadd);
+}
