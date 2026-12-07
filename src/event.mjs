@@ -84,6 +84,11 @@ export const event = {
       url: 'https://www.instagram.com/moon.str_nails?gwpx=N3Ryejc1c2N2YzR',
     },
     {
+      name: { zh: '瑞興工業', en: 'See Box Corporation' },
+      logoFile: 'see_box.jpg', bannerFile: 'see_box.jpg',
+      url: 'https://www.see-box.com/page/product/index.asp',
+    },
+    {
       name: { zh: 'KIRIN', en: 'KIRIN' },
       logoFile: 'kirin_cutout.webp', bannerFile: 'kirin_cutout.webp',
       bannerAlt: { zh: 'KIRIN｜禁止酒駕，未滿十八歲禁止飲酒', en: 'KIRIN. Do not drink and drive. No drinking under 18.' },
