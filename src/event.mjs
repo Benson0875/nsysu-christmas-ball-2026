@@ -209,7 +209,7 @@ export const copy = {
 const date=new Date(`${event.dateISO}T12:00:00+08:00`);
 copy.zh.date=new Intl.DateTimeFormat('zh-TW',{year:'numeric',month:'long',day:'numeric',timeZone:event.timezone}).format(date);
 copy.en.date=new Intl.DateTimeFormat('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:event.timezone}).format(date);
-for(const locale of ['zh','en']) copy[locale].meta=locale==='zh'?'2026 中山七系聯合聖誕舞會，12 月 24 日於高雄福容大飯店芙蓉廳舉行。主辦七系學生 500 元，其他中山學生 600 元，三人團報每人折 50 元。查看活動與報名。':'NSYSU Christmas Ball on December 24, 2026 at Fullon Hotel Kaohsiung. Tickets NT$500 or NT$600. Groups of three save NT$50 each. See the program and register.';
+for(const locale of ['zh','en']) copy[locale].meta=locale==='zh'?'《童話序曲，聖誕舞章》是 2026 中山七系聯合聖誕舞會，12 月 24 日於高雄福容大飯店芙蓉廳舉行。主辦七系學生 500 元，其他中山學生 600 元，三人團報每人折 50 元。查看活動與報名。':'NSYSU Christmas Ball on December 24, 2026 at Fullon Hotel Kaohsiung. Tickets NT$500 or NT$600. Groups of three save NT$50 each. See the program and register.';
 
 // Keep public date labels and the confirmed registration deadline tied to configuration.
 copy.zh.time=`${event.start} 至 ${event.end}`;
