@@ -110,6 +110,11 @@ export const event = {
       url: 'https://www.yashuo.com.tw/',
     },
     {
+      name: { zh: 'BUTTON SELECT STORE', en: 'BUTTON SELECT STORE' },
+      logoFile: 'button_select_store.webp', bannerFile: 'button_select_store.webp',
+      url: 'https://www.buttonshop1215597.com/',
+    },
+    {
       name: { zh: 'KIRIN', en: 'KIRIN' },
       logoFile: 'kirin_cutout.webp', bannerFile: 'kirin_cutout.webp',
       bannerAlt: { zh: 'KIRIN｜禁止酒駕，未滿十八歲禁止飲酒', en: 'KIRIN. Do not drink and drive. No drinking under 18.' },
