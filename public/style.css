@@ -197,3 +197,5 @@ html:lang(en) .hero h1{font-size:clamp(40px,4.2vw,65px);letter-spacing:0;line-he
 .sponsor-banner img[src$="/yi_gou_liang_gou.png"]{
  filter:drop-shadow(1px 0 0 #edeadd) drop-shadow(-1px 0 0 #edeadd) drop-shadow(0 1px 0 #edeadd) drop-shadow(0 -1px 0 #edeadd);
 }
+
+.sponsor-banner img[src$="/see_box.jpg"]{filter:url(#see-box-cutout)}
