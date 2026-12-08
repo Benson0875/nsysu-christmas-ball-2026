@@ -20,7 +20,7 @@ export const event = {
     },
     {
       name: { zh: 'NEON LOTUS', en: 'NEON LOTUS' },
-      logoFile: 'neon_lotus_cutout.webp', bannerFile: 'neon_lotus_cutout.webp',
+      logoFile: 'neon_lotus_transparent.webp', bannerFile: 'neon_lotus_transparent.webp',
       url: 'https://www.neonlotus-tw.com/',
     },
     {
@@ -51,7 +51,7 @@ export const event = {
     {
       name: { zh: 'NHK', en: 'NHK' },
       logoFile: 'nhk_cutout.webp', bannerFile: 'nhk_cutout.webp',
-      url: 'https://www.nhkhelmet.com.tw/',
+      url: 'https://www.instagram.com/nhkhelmet.taiwan/',
     },
     {
       name: { zh: '佳新數位印刷', en: 'Jia-Sin Copy Digital Printing' },
@@ -97,6 +97,11 @@ export const event = {
       name: { zh: 'DOT[S].', en: 'DOT[S].' },
       logoFile: 'dots_hair.png', bannerFile: 'dots_hair.png',
       url: 'https://www.instagram.com/dotshair.official/',
+    },
+    {
+      name: { zh: '沃芙咖啡', en: 'WOOF CAFE' },
+      logoFile: 'woof_cafe.png', bannerFile: 'woof_cafe.png',
+      url: 'https://www.instagram.com/woof.cafe_dog/',
     },
     {
       name: { zh: 'KIRIN', en: 'KIRIN' },
