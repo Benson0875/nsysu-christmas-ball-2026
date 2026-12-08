@@ -100,7 +100,7 @@ export const event = {
     },
     {
       name: { zh: '沃芙咖啡', en: 'WOOF CAFE' },
-      logoFile: 'woof_cafe.png', bannerFile: 'woof_cafe.png',
+      logoFile: 'woof_cafe_badge.png', bannerFile: 'woof_cafe_badge.png',
       url: 'https://www.instagram.com/woof.cafe_dog/',
     },
     {
