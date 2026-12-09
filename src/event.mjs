@@ -115,6 +115,12 @@ export const event = {
       url: 'https://www.buttonshop1215597.com/',
     },
     {
+      name: { zh: 'GAME SPACE', en: 'GAME SPACE' },
+      logoFile: 'gamespace_vertical.png', bannerFile: 'gamespace_vertical.png',
+      homeBannerFile: 'gamespace_horizontal_white.png',
+      url: 'https://gamespace.tw/',
+    },
+    {
       name: { zh: 'KIRIN', en: 'KIRIN' },
       logoFile: 'kirin_cutout.webp', bannerFile: 'kirin_cutout.webp',
       bannerAlt: { zh: 'KIRIN｜禁止酒駕，未滿十八歲禁止飲酒', en: 'KIRIN. Do not drink and drive. No drinking under 18.' },
