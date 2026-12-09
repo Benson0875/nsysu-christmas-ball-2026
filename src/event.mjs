@@ -116,7 +116,7 @@ export const event = {
     },
     {
       name: { zh: 'GAME SPACE', en: 'GAME SPACE' },
-      logoFile: 'gamespace_vertical.png', bannerFile: 'gamespace_vertical.png',
+      logoFile: 'gamespace_vertical_transparent.png', bannerFile: 'gamespace_vertical_transparent.png',
       homeBannerFile: 'gamespace_horizontal_white.png',
       url: 'https://gamespace.tw/',
     },
