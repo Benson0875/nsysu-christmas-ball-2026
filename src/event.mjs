@@ -121,6 +121,16 @@ export const event = {
       url: 'https://gamespace.tw/',
     },
     {
+      name: { zh: 'iRide', en: 'iRide' },
+      logoFile: 'iride_white.png', bannerFile: 'iride_white.png',
+      url: 'https://iride.my1shop.com/',
+    },
+    {
+      name: { zh: 'J-TREK', en: 'J-TREK' },
+      logoFile: 'jtrek_silver.png', bannerFile: 'jtrek_silver.png',
+      url: 'https://iride.my1shop.com/',
+    },
+    {
       name: { zh: 'KIRIN', en: 'KIRIN' },
       logoFile: 'kirin_cutout.webp', bannerFile: 'kirin_cutout.webp',
       bannerAlt: { zh: 'KIRIN｜禁止酒駕，未滿十八歲禁止飲酒', en: 'KIRIN. Do not drink and drive. No drinking under 18.' },
