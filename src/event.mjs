@@ -94,9 +94,9 @@ export const event = {
       url: 'https://www.instagram.com/yi_gou_liang_gou/',
     },
     {
-      name: { zh: 'DOT[S].', en: 'DOT[S].' },
-      logoFile: 'dots_hair.png', bannerFile: 'dots_hair.png',
-      url: 'https://www.instagram.com/dotshair.official/',
+      name: { zh: '體大愛運動', en: 'I LOVE SPORT' },
+      logoFile: 'i_love_sport_vector.svg', bannerFile: 'i_love_sport_vector.svg',
+      url: 'https://www.ispshopstore.com/pages/new-pagediscount',
     },
     {
       name: { zh: '沃芙咖啡', en: 'WOOF CAFE' },
@@ -137,9 +137,9 @@ export const event = {
       url: 'https://www.tryallprotein.com/',
     },
     {
-      name: { zh: '體大愛運動', en: 'I LOVE SPORT' },
-      logoFile: 'i_love_sport_vector.svg', bannerFile: 'i_love_sport_vector.svg',
-      url: 'https://www.ispshopstore.com/pages/new-pagediscount',
+      name: { zh: 'DOT[S].', en: 'DOT[S].' },
+      logoFile: 'dots_hair.png', bannerFile: 'dots_hair.png',
+      url: 'https://www.instagram.com/dotshair.official/',
     },
     {
       name: { zh: 'KIRIN', en: 'KIRIN' },
