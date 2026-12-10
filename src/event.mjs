@@ -138,7 +138,7 @@ export const event = {
     },
     {
       name: { zh: '體大愛運動', en: 'I LOVE SPORT' },
-      logoFile: 'i_love_sport.png', bannerFile: 'i_love_sport.png',
+      logoFile: 'i_love_sport_vector.svg', bannerFile: 'i_love_sport_vector.svg',
       url: 'https://www.ispshopstore.com/pages/new-pagediscount',
     },
     {
