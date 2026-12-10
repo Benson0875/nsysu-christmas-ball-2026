@@ -137,6 +137,11 @@ export const event = {
       url: 'https://www.tryallprotein.com/',
     },
     {
+      name: { zh: '體大愛運動', en: 'I LOVE SPORT' },
+      logoFile: 'i_love_sport.png', bannerFile: 'i_love_sport.png',
+      url: 'https://www.ispshopstore.com/pages/new-pagediscount',
+    },
+    {
       name: { zh: 'KIRIN', en: 'KIRIN' },
       logoFile: 'kirin_cutout.webp', bannerFile: 'kirin_cutout.webp',
       bannerAlt: { zh: 'KIRIN｜禁止酒駕，未滿十八歲禁止飲酒', en: 'KIRIN. Do not drink and drive. No drinking under 18.' },
