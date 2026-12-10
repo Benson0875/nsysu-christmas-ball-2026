@@ -127,7 +127,7 @@ export const event = {
     },
     {
       name: { zh: 'J-TREK', en: 'J-TREK' },
-      logoFile: 'jtrek_silver_clear.webp', bannerFile: 'jtrek_silver_clear.webp',
+      logoFile: 'jtrek_silver_large.png', bannerFile: 'jtrek_silver_large.png',
       url: 'https://iride.my1shop.com/',
     },
     {
