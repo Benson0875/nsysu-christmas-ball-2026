@@ -198,4 +198,6 @@ html:lang(en) .hero h1{font-size:clamp(40px,4.2vw,65px);letter-spacing:0;line-he
  filter:drop-shadow(1px 0 0 #edeadd) drop-shadow(-1px 0 0 #edeadd) drop-shadow(0 1px 0 #edeadd) drop-shadow(0 -1px 0 #edeadd);
 }
 
+.sponsor-banner img[src$="/tryall_horizontal.png"],
+.sponsor-banner img[src$="/tryall_stacked.png"]{filter:url(#tryall-white-lettering)}
 .sponsor-banner img[src$="/see_box.jpg"]{filter:url(#see-box-cutout)}
