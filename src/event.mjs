@@ -152,6 +152,12 @@ export const event = {
       logoFile: 'cadina.png', bannerFile: 'cadina.png',
       url: 'https://cadina95.lianhwa.com.tw/',
     },
+    {
+      name: { zh: '桑田家實業有限公司', en: 'Kuwata House' },
+      logoFile: 'kuwataka_logo.png', bannerFile: 'kuwataka_logo.png',
+      homeBannerFile: 'kuwataka_banner.png',
+      url: 'https://www.kuwataka.com',
+    },
   ],
 };
 export const copy = {

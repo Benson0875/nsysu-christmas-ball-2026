@@ -55,6 +55,11 @@ for(const locale of ['zh','en']){
    <feFlood flood-color="white"/><feComposite in2="outline" operator="in"/>
    <feMerge><feMergeNode/><feMergeNode in="ink"/></feMerge>
  </filter>
+ <filter id="kuwataka-white-lettering" color-interpolation-filters="sRGB">
+   <!-- Black text has zero blue. The blue emblem starts at 124/255. -->
+   <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 -3 0 1"/>
+   <feComposite in2="SourceGraphic" operator="atop"/>
+ </filter>
  <filter id="tryall-white-lettering" color-interpolation-filters="sRGB">
    <!-- The blue lettering has more blue than green. The green emblem has less. -->
    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 -12 12 0 0.5"/>
