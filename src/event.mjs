@@ -147,6 +147,11 @@ export const event = {
       bannerAlt: { zh: 'KIRIN｜禁止酒駕，未滿十八歲禁止飲酒', en: 'KIRIN. Do not drink and drive. No drinking under 18.' },
       url: 'https://www.instagram.com/kirin_bar_beer/',
     },
+    {
+      name: { zh: '卡迪納', en: 'Cadina' },
+      logoFile: 'cadina.png', bannerFile: 'cadina.png',
+      url: 'https://cadina95.lianhwa.com.tw/',
+    },
   ],
 };
 export const copy = {
