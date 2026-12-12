@@ -201,3 +201,8 @@ html:lang(en) .hero h1{font-size:clamp(40px,4.2vw,65px);letter-spacing:0;line-he
 .sponsor-banner img[src$="/tryall_horizontal.png"],
 .sponsor-banner img[src$="/tryall_stacked.png"]{filter:url(#tryall-white-lettering)}
 .sponsor-banner img[src$="/see_box.jpg"]{filter:url(#see-box-cutout)}
+
+.sponsor-banner img[src$="/kuwataka_banner.png"],
+.sponsor-banner img[src$="/kuwataka_logo.png"]{filter:url(#kuwataka-white-lettering)}
+.sponsor-banner img[src$="/kuwataka_banner.png"]{object-view-box:inset(36% 0)}
+.sponsor-banner img[src$="/kuwataka_logo.png"]{object-view-box:inset(29% 15% 25%)}
