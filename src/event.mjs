@@ -160,12 +160,12 @@ export const event = {
     },
     {
       name: { zh: 'IROCKS', en: 'IROCKS' },
-      logoFile: 'irocks.jpg', bannerFile: 'irocks.jpg',
+      logoFile: 'irocks_white.svg', bannerFile: 'irocks_white.svg',
       url: 'https://www.fortune-creation.com/pages/chairs01',
     },
     {
       name: { zh: 'LEXMA', en: 'LEXMA' },
-      logoFile: 'lexma.jpg', bannerFile: 'lexma.jpg',
+      logoFile: 'lexma_white.svg', bannerFile: 'lexma_white.svg',
       url: 'https://www.fortune-creation.com/pages/new-page-1',
     },
     {

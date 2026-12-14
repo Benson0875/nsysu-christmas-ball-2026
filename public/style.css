@@ -207,10 +207,6 @@ html:lang(en) .hero h1{font-size:clamp(40px,4.2vw,65px);letter-spacing:0;line-he
 .sponsor-banner img[src$="/kuwataka_banner.png"]{object-view-box:inset(36% 0)}
 .sponsor-banner img[src$="/kuwataka_logo.png"]{object-view-box:inset(29% 15% 25%)}
 
-.sponsor-banner img[src$="/irocks.jpg"]{object-view-box:inset(39% 7%)}
-.sponsor-banner img[src$="/irocks.jpg"],
-.sponsor-banner img[src$="/lexma.jpg"]{filter:url(#sponsor-white-background)}
-
 .sponsor-banner img[src$="/joy_protein_horizontal.jpg"],
 .sponsor-banner img[src$="/joy_protein_circle.png"]{filter:url(#sponsor-white-background) url(#joy-protein-light-lettering)}
 .sponsor-banner img[src$="/joy_protein_horizontal.jpg"]{object-view-box:inset(36% 5%)}
