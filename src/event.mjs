@@ -168,6 +168,12 @@ export const event = {
       logoFile: 'lexma.jpg', bannerFile: 'lexma.jpg',
       url: 'https://www.fortune-creation.com/pages/new-page-1',
     },
+    {
+      name: { zh: 'Joy Protein', en: 'Joy Protein' },
+      logoFile: 'joy_protein_circle.png', bannerFile: 'joy_protein_circle.png',
+      homeBannerFile: 'joy_protein_horizontal.jpg',
+      url: 'https://lihi1.me/WTy0',
+    },
   ],
 };
 export const copy = {
