@@ -9,6 +9,10 @@ export const event = {
   venueURL: 'https://www.fullon-hotels.com.tw/kh/tw/location/',
   sponsors: [
     {
+      name: { zh: 'Maybelline New York', en: 'Maybelline New York' },
+      logoFile: 'maybelline_white.png', bannerFile: 'maybelline_white.png',
+    },
+    {
       name: { zh: '營多麵 Indomie', en: 'Indomie' },
       logoFile: 'indomie.webp', bannerFile: 'indomie.webp',
       url: 'https://www.instagram.com/indomie.tw/',
