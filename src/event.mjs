@@ -172,7 +172,7 @@ export const event = {
       name: { zh: 'Joy Protein', en: 'Joy Protein' },
       logoFile: 'joy_protein_circle.png', bannerFile: 'joy_protein_circle.png',
       homeBannerFile: 'joy_protein_horizontal.jpg',
-      url: 'https://lihi1.me/WTy0',
+      url: 'https://lihi1.me/WTy0l',
     },
   ],
 };
