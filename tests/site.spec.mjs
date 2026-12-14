@@ -129,19 +129,21 @@ test('mobile archive year has a clear space beside the photo',async({page})=>{
 });
 
 for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partners.html']) {
- test(`sponsor gallery shows the complete linked lineup on ${route}`, async ({page}) => {
+ test(`sponsor gallery shows the complete lineup on ${route}`, async ({page}) => {
   await page.goto(route);
   const home = route.endsWith('index.html');
   const gallery = page.locator(home ? '.sponsor-strip' : '.sponsor-banner-grid');
-  const sponsor = gallery.locator('a').first();
+  const banners = gallery.locator('.sponsor-banner');
+  const sponsor = banners.first();
   await expect(gallery.locator('a[href*="campus.moba.garena.tw"]')).toHaveCount(0);
-  const links = gallery.locator('a');
-  await expect(links).toHaveCount(event.sponsors.length);
+  await expect(banners).toHaveCount(event.sponsors.length);
+  await expect(sponsor.locator('img')).toHaveAttribute('alt', 'Maybelline New York');
+  await expect(gallery.getByRole('link', {name: 'Maybelline New York'})).toHaveCount(0);
   await expect(gallery.getByRole('link', {name: 'WeMo Scooter'})).toHaveAttribute('href', 'https://www.wemoscooter.com/4register');
   for (const [index, entry] of event.sponsors.entries()) {
-   const link = links.nth(index);
-   await expect(link).toHaveAttribute('href', new URL(entry.url).href);
-   const logo = link.locator('img');
+   const banner = banners.nth(index);
+   if (entry.url) await expect(banner).toHaveAttribute('href', new URL(entry.url).href);
+   const logo = banner.locator('img');
    await logo.scrollIntoViewIfNeeded();
    await logo.evaluate(image => image.decode());
   }
@@ -162,15 +164,15 @@ for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partner
     }else{
      await expect(next).toBeHidden();await expect(previous).toBeHidden();
      await expect(gallery).toHaveCSS('scroll-snap-type','none');
-     const slots=await links.evaluateAll(items=>items.map(el=>el.getBoundingClientRect().toJSON()));
+     const slots=await banners.evaluateAll(items=>items.map(el=>el.getBoundingClientRect().toJSON()));
      const visible=slots.filter(box=>box.x>=grid.x-1 && box.right<=grid.x+grid.width+1);
      expect(visible).toEqual(slots.slice(0,3));
      expect(await gallery.evaluate(el=>el.scrollWidth>el.clientWidth)).toBe(true);
     }
-    for(const link of await links.all()){
-     const box=await link.boundingBox();
+    for(const banner of await banners.all()){
+     const box=await banner.boundingBox();
      expect(box.height).toBe(tile.height);expect(box.y).toBe(tile.y);
-     const img=link.locator('img'),art=await img.boundingBox();
+     const img=banner.locator('img'),art=await img.boundingBox();
      expect(art.y).toBeGreaterThanOrEqual(box.y);
      expect(art.y+art.height).toBeLessThanOrEqual(box.y+box.height+1);
      expect(art.x).toBeGreaterThanOrEqual(box.x);
