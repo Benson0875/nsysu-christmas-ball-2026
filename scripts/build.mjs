@@ -56,8 +56,13 @@ for(const locale of ['zh','en']){
    <feMerge><feMergeNode/><feMergeNode in="ink"/></feMerge>
  </filter>
  <filter id="sponsor-white-background" color-interpolation-filters="sRGB">
-   <!-- Both marks have red and gray artwork on near-white paper. Keep the ink and soften its edges. -->
+   <!-- The artwork's green channel is darker than the near-white background. -->
    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 -3.64 0 3.55 0"/>
+ </filter>
+ <filter id="joy-protein-light-lettering" color-interpolation-filters="sRGB">
+   <!-- The black lettering has a low red channel. Leave the yellow mark intact. -->
+   <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -2.5 0 0 0 1.6"/>
+   <feComposite in2="SourceGraphic" operator="atop"/>
  </filter>
  <filter id="kuwataka-white-lettering" color-interpolation-filters="sRGB">
    <!-- Black text has zero blue. The blue emblem starts at 124/255. -->
