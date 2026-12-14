@@ -158,6 +158,16 @@ export const event = {
       homeBannerFile: 'kuwataka_banner.png',
       url: 'https://www.kuwataka.com',
     },
+    {
+      name: { zh: 'IROCKS', en: 'IROCKS' },
+      logoFile: 'irocks.jpg', bannerFile: 'irocks.jpg',
+      url: 'https://www.fortune-creation.com/pages/chairs01',
+    },
+    {
+      name: { zh: 'LEXMA', en: 'LEXMA' },
+      logoFile: 'lexma.jpg', bannerFile: 'lexma.jpg',
+      url: 'https://www.fortune-creation.com/pages/new-page-1',
+    },
   ],
 };
 export const copy = {
