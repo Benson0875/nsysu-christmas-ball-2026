@@ -13,6 +13,12 @@ export const event = {
       logoFile: 'maybelline_white.png', bannerFile: 'maybelline_white.png',
     },
     {
+      name: { zh: '傳說對決', en: 'Arena of Valor' },
+      logoFile: 'arena_of_valor.png',
+      bannerFile: 'arena_of_valor.png',
+      url: 'https://campus.moba.garena.tw/',
+    },
+    {
       name: { zh: '營多麵 Indomie', en: 'Indomie' },
       logoFile: 'indomie.webp', bannerFile: 'indomie.webp',
       url: 'https://www.instagram.com/indomie.tw/',
