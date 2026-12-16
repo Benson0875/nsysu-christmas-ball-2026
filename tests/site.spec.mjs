@@ -135,7 +135,9 @@ for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partner
   const gallery = page.locator(home ? '.sponsor-strip' : '.sponsor-banner-grid');
   const banners = gallery.locator('.sponsor-banner');
   const sponsor = banners.first();
-  await expect(gallery.locator('a[href*="campus.moba.garena.tw"]')).toHaveCount(0);
+  const arena = gallery.getByRole('link', {name: route.startsWith('en/') ? 'Arena of Valor' : '傳說對決', exact: true});
+  await expect(arena).toHaveAttribute('href', 'https://campus.moba.garena.tw/');
+  await expect(arena.locator('img')).toHaveAttribute('src', /arena_of_valor\.png$/);
   await expect(banners).toHaveCount(event.sponsors.length);
   await expect(sponsor.locator('img')).toHaveAttribute('alt', 'Maybelline New York');
   await expect(gallery.getByRole('link', {name: 'Maybelline New York'})).toHaveCount(0);
