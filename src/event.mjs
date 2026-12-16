@@ -178,6 +178,11 @@ export const event = {
       homeBannerFile: 'joy_protein_horizontal.jpg',
       url: 'https://lihi1.me/WTy0l',
     },
+    {
+      name: { zh: 'PHILO 飛樂', en: 'PHILO' },
+      logoFile: 'philo.svg', bannerFile: 'philo.svg',
+      url: 'https://www.philo.com.tw/item/jazz1?rstrk=NSYSU',
+    },
   ],
 };
 export const copy = {
