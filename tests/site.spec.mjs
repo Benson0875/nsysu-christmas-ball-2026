@@ -140,7 +140,7 @@ for (const route of ['index.html', 'partners.html', 'en/index.html', 'en/partner
   await expect(arena.locator('img')).toHaveAttribute('src', /arena_of_valor\.png$/);
   await expect(banners).toHaveCount(event.sponsors.length);
   await expect(sponsor.locator('img')).toHaveAttribute('alt', 'Maybelline New York');
-  await expect(gallery.getByRole('link', {name: 'Maybelline New York'})).toHaveCount(0);
+  await expect(gallery.getByRole('link', {name: 'Maybelline New York'})).toHaveAttribute('href', 'https://www.maybelline.com.tw/');
   await expect(gallery.getByRole('link', {name: 'WeMo Scooter'})).toHaveAttribute('href', 'https://www.wemoscooter.com/4register');
   for (const [index, entry] of event.sponsors.entries()) {
    const banner = banners.nth(index);

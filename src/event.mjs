@@ -11,6 +11,7 @@ export const event = {
     {
       name: { zh: 'Maybelline New York', en: 'Maybelline New York' },
       logoFile: 'maybelline_white.png', bannerFile: 'maybelline_white.png',
+      url: 'https://www.maybelline.com.tw/',
     },
     {
       name: { zh: '傳說對決', en: 'Arena of Valor' },
