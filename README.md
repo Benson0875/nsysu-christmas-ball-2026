@@ -10,6 +10,13 @@
 
 [開啟廠商合作清單](https://nsysu-ball-partner-desk.xavir.chatgpt.site)（輸入清單密碼即可查看與編輯）
 
+> [!TIP]
+> **[開啟聖誕一番賞｜主持人抽獎台](https://benson0875.github.io/nsysu-christmas-ball-2026/kuji/)**
+>
+> 設定 A–Z 賞別與張數，獎品名稱可留白。按「抽取」播放約 3.6 秒的開獎動畫，按「跳過」立即抽一張。每張券都有獎，抽完即停。
+>
+> 獎券牆可點選已抽券並確認放回。單一賞別超過 20 張時，點「已抽／總數」再選券。請用同一台電腦和同一個瀏覽器的一般視窗投影，進度只存在本機。重新設定並確認清除後會開新局。
+
 ## Bingo 摸彩
 
 [開啟主持人摸彩頁](https://benson0875.github.io/nsysu-christmas-ball-2026/bingo/)

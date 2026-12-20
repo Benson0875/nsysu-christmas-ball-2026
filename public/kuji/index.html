@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聖誕一番賞 · 中山七系聯合聖誕舞會</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="draw.js"></script>
+<header>
+  <span>中山七系聯合聖誕舞會</span>
+  <div>
+    <button id="edit" hidden>重新設定</button>
+    <button id="screen" aria-label="全螢幕" title="全螢幕"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+  </div>
+</header>
+<main>
+  <section id="stage">
+    <div class="title"><small>CHRISTMAS　·　2026</small><h1>聖誕一番賞</h1></div>
+    <div id="scene">
+      <img class="box" src="chest.svg" alt="星月抽獎箱">
+      <div id="arm"><div class="paper"></div><img src="glove.svg" alt=""></div>
+      <img class="front" src="chest.svg" alt="">
+      <div id="ticket">
+        <div id="result" role="status"></div>
+        <div class="cover">✦</div>
+      </div>
+    </div>
+    <div id="controls" hidden>
+      <button id="skip" aria-label="跳過動畫直接抽取"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M3 5L13 12 3 19ZM14 5L24 12 14 19Z"/></svg>跳過</button>
+      <button id="draw" class="primary">抽取</button>
+    </div>
+  </section>
+  <form id="setup" class="panel">
+    <h2>獎池設定</h2>
+    <label class="types">賞別數量<select id="types"></select></label>
+    <div class="row labels"><span>賞別</span><span>獎品名稱（選填）</span><span>張數</span></div>
+    <div class="scroll" id="fields"></div>
+    <footer><span>共 <strong id="sum"></strong> 張</span><button type="button" id="cancel" hidden>取消</button><button class="primary">確認並開始</button></footer>
+  </form>
+  <section id="board" class="panel" hidden>
+    <div class="summary"><h2>獎券牆</h2><span id="totals"></span></div>
+    <progress id="progress" aria-label="已抽比例"></progress>
+    <div class="scroll" id="wall"></div>
+    <footer>點選已貼的獎券或計數，可確認放回獎池</footer>
+  </section>
+</main>
+<p id="error" role="alert"></p>
+<dialog id="modal" aria-labelledby="question">
+  <h2 id="question"></h2><p id="detail"></p>
+  <div id="choices"></div>
+  <footer><button id="back" autofocus>取消</button><button class="primary" id="confirm"></button></footer>
+</dialog>
+</html>
