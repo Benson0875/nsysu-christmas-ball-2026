@@ -28,14 +28,14 @@ test('350 balls across a round, a supplemental draw, reload and exhaustion', asy
   }, {timeout:65000, intervals:[0]}).toBe('0');
   await expect(page.locator('.complete .ball')).toHaveCount(347);
   const all = [...first,...await page.locator('.ball').allTextContents()].map(Number).sort((a,b)=>a-b);
-  expect(all).toEqual(Array.from({length:350},(_,i)=>i+1));
+  expect(all).toEqual(Array.from({length:350},(_,i)=>401+i));
   await expect(page.locator('#remaining')).toHaveText('0');
   await expect(page.locator('#extra')).toBeDisabled();
   await expect(page.locator('#start')).toBeDisabled();
 });
 
 test('poster gives way to the stage and an interrupted rolling ball keeps its number', async ({page}) => {
-  const storageKey = 'nsysu-christmas-2026-bingo-v1';
+  const storageKey = 'nsysu-christmas-2026-bingo-v1-401';
   await page.goto('bingo/');
   await expect(page.locator('#poster')).toBeVisible();
   await expect(page.locator('.scene')).toBeHidden();
@@ -90,9 +90,11 @@ test('balls wait on the shelf for the whole round and reset needs confirmation',
 
 test('return needs confirmation per occurrence and survives reopening', async ({page}) => {
   await page.goto('bingo/');
+  await expect(page.locator('#range')).toHaveText('401–750');
   await page.locator('#total').fill('1');
+  await expect(page.locator('#range')).toHaveText('401–401');
   await page.locator('#start').click();
-  await expect(page.locator('.complete .ball')).toHaveText('1');
+  await expect(page.locator('.complete .ball')).toHaveText('401');
   await page.locator('summary').click();
   const entry = page.locator('#history button').first();
   await entry.click();
@@ -105,9 +107,9 @@ test('return needs confirmation per occurrence and survives reopening', async ({
   await page.reload();
   await page.locator('#start').click();
   await expect(page.locator('#roundTitle')).toContainText('2');
-  await expect(page.locator('.complete .ball')).toHaveText('1');
+  await expect(page.locator('.complete .ball')).toHaveText('401');
   if (!await page.locator('details').evaluate(d => d.open)) await page.locator('summary').click();
-  await expect(entry).toHaveText('1 已放回');
+  await expect(entry).toHaveText('401 已放回');
   await expect(entry).toBeDisabled();
   await expect(page.locator('#history button').last()).toBeEnabled();
 });

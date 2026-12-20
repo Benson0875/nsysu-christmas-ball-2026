@@ -13,7 +13,7 @@
 </section>
 <form>
 <div class="stock">剩餘球數<strong id="remaining">350</strong></div>
-<label>總球數<input id="total" type="number" min="1" max="10000" required value="350"></label>
+<label><span>總球數 <span id="range">401–750</span></span><input id="total" type="number" min="1" max="10000" required value="350"></label>
 <label>本輪抽幾顆<input id="count" type="number" min="1" required value="1"></label>
 <button id="start" disabled>開始抽獎</button><button id="extra" type="button" disabled>補抽 1 顆</button>
 </form>
@@ -33,5 +33,5 @@
 <button id="confirmReturn" type="button">確認放回</button>
 </dialog>
 </main>
-<script src="machine.js" defer></script><script src="bingo.js" defer></script>
+<script src="machine.js" defer></script><script src="bingo.js?v=401" defer></script>
 </html>
