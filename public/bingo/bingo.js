@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
-const key = 'nsysu-christmas-2026-bingo-v1';
+const firstBall = 401;
+const key = 'nsysu-christmas-2026-bingo-v1-' + firstBall;
 let game;
 let busy = false;
 let failed = false;
@@ -26,6 +27,7 @@ function render() {
   if (!game?.pending && hold > 0) clearShelfTimer = setTimeout(() => showParked([]), hold);
   $('reset').disabled = locked || !game;
   $('remaining').textContent = left;
+  $('range').textContent = $('total').validity.valid ? firstBall + '–' + (firstBall + $('total').valueAsNumber - 1) : '—';
   $('total').disabled = locked || Boolean(game);
   $('count').disabled = locked || left === 0;
   $('count').max = left;
@@ -114,7 +116,7 @@ async function draw(action) {
         const amount = action === 'extra' ? 1 : Number($('count').value);
         if (!Number.isInteger(total) || total < 1 || total > 10000 ||
             !Number.isInteger(amount) || amount < 1 || amount > (game?.pool.length ?? total)) return;
-        if (!game) game = {total, pool:Array.from({length:total}, (_,i) => i+1), rounds:[], pending:0};
+        if (!game) game = {total, pool:Array.from({length:total}, (_,i) => firstBall + i), rounds:[], pending:0};
         if (action === 'round') game.rounds.push([]);
         game.pending = amount;
         save();
