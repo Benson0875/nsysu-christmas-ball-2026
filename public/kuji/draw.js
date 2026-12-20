@@ -44,10 +44,16 @@ function ask(title,detail,label,action){
   $('choices').replaceChildren();
   $('confirm').hidden = !action;
   $('confirm').textContent = label;
-  $('confirm').onclick = () => { modal.close(); action(); };
+  $('confirm').onclick = async () => {
+    $('confirm').disabled = $('back').disabled = true;
+    await action();
+    $('confirm').disabled = $('back').disabled = false;
+    modal.close();
+  };
   if(!modal.open) modal.showModal();
   $('back').focus();
 }
+modal.oncancel = event => { if(busy) event.preventDefault(); };
 $('back').onclick = () => modal.close();
 function fail(){
   $('error').textContent = '無法讀寫獎池，操作已停止。請確認瀏覽器允許儲存網站資料，再重新整理。';
@@ -120,7 +126,7 @@ function stub(parent,t){
   const name = letter(t.i)+' 賞';
   button(parent,'#'+t.serial,()=>{
     if(!busy) ask('放回 '+name+'？','第 '+t.serial+' 張獎券會從牆上取下，重新加入獎池。','確認放回',()=>{
-      save({...pool,draws:pool.draws.filter(d=>d.serial!==t.serial)});
+      return save({...pool,draws:pool.draws.filter(d=>d.serial!==t.serial)});
     });
   },'放回 '+name+' 第 '+t.serial+' 張');
 }
